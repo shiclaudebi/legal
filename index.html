@@ -240,7 +240,7 @@ const I18N={
   mtitle:'Tambah Kontrak',mdesc:'Formulir input Legal PIC. Data masuk ke tabel & analisa.',
   mparty:'Party',mpic:'PIC',mname:'Nama Perusahaan',mbiz:'Jenis Bisnis',mrelated:'Related / Kategori',
   mdur:'Durasi Kontrak',mdurhint:'Contoh: "1 January 2026 - 31 December 2026" atau "Sesuai kesepakatan"',
-  mremark:'Remark',mnext:'Next Contract Agreement (proses)',mtitleEdit:'Edit / Revisi Kontrak',refresh:'Segarkan',login:'Login',logout:'Keluar',imp:'Import Excel',impConfirm:n=>'Ganti SEMUA data dengan '+n+' baris dari Excel? Data lama (termasuk baris tambahan & kolom Next) akan ditimpa.',impDiff:(a,b,n,r)=>'Sebelum: '+a+' baris → Sesudah: '+b+' baris.  Nama baru: '+n+', Nama hilang: '+r+'.',impDone:n=>n+' baris berhasil diimpor.',impFail:'Gagal impor. Cek format file / koneksi.',impEmpty:'Tidak ada baris data terbaca.',impNoHeader:'Baris header (No/Name/Status) tidak ditemukan di file.',impNoConn:'Import butuh koneksi Google Sheets.',cancel:'Batal',save:'Simpan',
+  mremark:'Remark',mnext:'Next Contract Agreement (proses)',mtitleEdit:'Edit / Revisi Kontrak',refresh:'Segarkan',login:'Login',logout:'Keluar',imp:'Import Excel',impConfirm:n=>'Ganti SEMUA data dengan '+n+' baris dari Excel? Data lama (termasuk baris tambahan & kolom Next) akan ditimpa.',impDiff:(a,b,n,r)=>'Sebelum: '+a+' baris → Sesudah: '+b+' baris.  Nama baru: '+n+', Nama hilang: '+r+'.',impDone:n=>n+' baris berhasil diimpor.',impFail:'Gagal impor. Cek format file / koneksi.',impNeedV3:'Import terkirim, tetapi Google Sheet TIDAK berubah — berarti Apps Script masih versi lama. Buka Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, lalu ulangi import.',impUnauthorized:'Ditolak. Password (TOKEN) di Apps Script berbeda dengan password dashboard.',impEmpty:'Tidak ada baris data terbaca.',impNoHeader:'Baris header (No/Name/Status) tidak ditemukan di file.',impNoConn:'Import butuh koneksi Google Sheets.',cancel:'Batal',save:'Simpan',
   pwtitle:'Akses Terbatas',pwdesc:'Masukkan password untuk menambah kontrak.',pwph:'Password',unlock:'Buka',pwwrong:'Password salah.',
   overdue:d=>'lewat '+d+'h',remain:d=>d+'h lagi',
   status:{ACTIVE:'Aktif',EXPIRING:'Akan Berakhir',EXPIRED:'Berakhir',OPEN:'Sesuai Kesepakatan',NOINFO:'Tidak Ada Info'},
@@ -259,7 +259,7 @@ const I18N={
   mtitle:'Add Contract',mdesc:'Legal PIC input form. Entries appear in the table & analytics.',
   mparty:'Party',mpic:'PIC',mname:'Company Name',mbiz:'Business Type',mrelated:'Related / Category',
   mdur:'Contract Duration',mdurhint:'e.g. "1 January 2026 - 31 December 2026" or "By agreement"',
-  mremark:'Remark',mnext:'Next Contract Agreement (in process)',mtitleEdit:'Edit / Revise Contract',refresh:'Refresh',login:'Login',logout:'Logout',imp:'Import Excel',impConfirm:n=>'Replace ALL data with '+n+' rows from Excel? Existing data (including added rows & the Next column) will be overwritten.',impDiff:(a,b,n,r)=>'Before: '+a+' rows → After: '+b+' rows.  New names: '+n+', Removed: '+r+'.',impDone:n=>n+' rows imported.',impFail:'Import failed. Check file format / connection.',impEmpty:'No data rows found.',impNoHeader:'Header row (No/Name/Status) not found in file.',impNoConn:'Import needs a Google Sheets connection.',cancel:'Cancel',save:'Save',
+  mremark:'Remark',mnext:'Next Contract Agreement (in process)',mtitleEdit:'Edit / Revise Contract',refresh:'Refresh',login:'Login',logout:'Logout',imp:'Import Excel',impConfirm:n=>'Replace ALL data with '+n+' rows from Excel? Existing data (including added rows & the Next column) will be overwritten.',impDiff:(a,b,n,r)=>'Before: '+a+' rows → After: '+b+' rows.  New names: '+n+', Removed: '+r+'.',impDone:n=>n+' rows imported.',impFail:'Import failed. Check file format / connection.',impNeedV3:'Import was sent but the Google Sheet did NOT change — the Apps Script is still the old version. Go to Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, then import again.',impUnauthorized:'Rejected. The Apps Script TOKEN differs from the dashboard password.',impEmpty:'No data rows found.',impNoHeader:'Header row (No/Name/Status) not found in file.',impNoConn:'Import needs a Google Sheets connection.',cancel:'Cancel',save:'Save',
   pwtitle:'Restricted Access',pwdesc:'Enter password to add a contract.',pwph:'Password',unlock:'Unlock',pwwrong:'Wrong password.',
   overdue:d=>d+'d overdue',remain:d=>d+'d left',
   status:{ACTIVE:'Active',EXPIRING:'Expiring Soon',EXPIRED:'Expired',OPEN:'By Agreement',NOINFO:'No Info'},
@@ -278,7 +278,7 @@ const I18N={
   mtitle:'계약 추가',mdesc:'법무 담당자(Legal PIC) 입력 양식입니다. 표와 분석에 반영됩니다.',
   mparty:'구분',mpic:'담당자',mname:'회사명',mbiz:'업종',mrelated:'카테고리',
   mdur:'계약 기간',mdurhint:'예: "1 January 2026 - 31 December 2026" 또는 "By agreement"',
-  mremark:'비고',mnext:'다음 계약 (진행중)',mtitleEdit:'계약 수정 / 갱신',refresh:'새로고침',login:'로그인',logout:'로그아웃',imp:'엑셀 가져오기',impConfirm:n=>'엑셀의 '+n+'행으로 전체 데이터를 교체할까요? 기존 데이터(추가 행 및 Next 열 포함)가 덮어써집니다.',impDiff:(a,b,n,r)=>'이전: '+a+'행 → 이후: '+b+'행.  신규: '+n+', 삭제: '+r+'.',impDone:n=>n+'행을 가져왔습니다.',impFail:'가져오기 실패. 파일 형식/연결을 확인하세요.',impEmpty:'데이터 행이 없습니다.',impNoHeader:'헤더 행(No/Name/Status)을 찾을 수 없습니다.',impNoConn:'가져오기에는 Google Sheets 연결이 필요합니다.',cancel:'취소',save:'저장',
+  mremark:'비고',mnext:'다음 계약 (진행중)',mtitleEdit:'계약 수정 / 갱신',refresh:'새로고침',login:'로그인',logout:'로그아웃',imp:'엑셀 가져오기',impConfirm:n=>'엑셀의 '+n+'행으로 전체 데이터를 교체할까요? 기존 데이터(추가 행 및 Next 열 포함)가 덮어써집니다.',impDiff:(a,b,n,r)=>'이전: '+a+'행 → 이후: '+b+'행.  신규: '+n+', 삭제: '+r+'.',impDone:n=>n+'행을 가져왔습니다.',impFail:'가져오기 실패. 파일 형식/연결을 확인하세요.',impNeedV3:'가져오기는 전송됐지만 Google Sheet가 변경되지 않았습니다 — Apps Script가 이전 버전입니다. Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy 후 다시 시도하세요.',impUnauthorized:'거부됨. Apps Script TOKEN이 대시보드 비밀번호와 다릅니다.',impEmpty:'데이터 행이 없습니다.',impNoHeader:'헤더 행(No/Name/Status)을 찾을 수 없습니다.',impNoConn:'가져오기에는 Google Sheets 연결이 필요합니다.',cancel:'취소',save:'저장',
   pwtitle:'접근 제한',pwdesc:'계약을 추가하려면 비밀번호를 입력하세요.',pwph:'비밀번호',unlock:'잠금 해제',pwwrong:'비밀번호가 틀렸습니다.',
   overdue:d=>d+'일 초과',remain:d=>'D-'+d,
   status:{ACTIVE:'진행중',EXPIRING:'만료 임박',EXPIRED:'만료됨',OPEN:'협의에 따름',NOINFO:'정보 없음'},
@@ -311,7 +311,7 @@ function statusCode(p){if(p.kind==='openended')return'OPEN';
  if((p.kind==='dated'||p.kind==='signonly')&&p.start)return'ACTIVE';return'NOINFO';}
 
 /* ===== data layer: Google Sheets backend OR local browser ===== */
-let SHEETS_API_URL=(localStorage.getItem('shc_api_url')||'https://script.google.com/macros/s/AKfycbwrNClZFPL9f40i3FXuYV4JUuNnAKCpCFSBSYNcBp6KBaZsEuj9iSmhsac4Fue9Jn9qLg/exec').trim();
+let SHEETS_API_URL='https://script.google.com/macros/s/AKfycbweRMfpFdOmzWiA3ClRJvh_gkwO5ZPl4jrFvw3NEPMXaKCdbmwlQ9aPfYa3N41ZsO6CRw/exec';
 let PW_USED='';let CONN='off';
 function loadExtras(){try{return JSON.parse(localStorage.getItem('shc_extra')||'[]')}catch(e){return[]}}
 function saveExtras(a){try{localStorage.setItem('shc_extra',JSON.stringify(a))}catch(e){}}
@@ -544,10 +544,14 @@ async function handleImport(ev){
   if(removed.length)msg+='\n- '+removed.slice(0,6).join(', ')+(removed.length>6?' …':'');
   if(!confirm(msg))return;
   const btn=document.getElementById('btnImport');btn.disabled=true;const old=document.getElementById('t-import').textContent;document.getElementById('t-import').textContent='...';
-  await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'replace',token:PW_USED,rows})});
+  const res=await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'replace',token:PW_USED,rows})});
+  let j=null;try{j=await res.json();}catch(e){}
   await loadData();fillSelects();refresh();updateConnBadge();
   btn.disabled=false;document.getElementById('t-import').textContent=old;
-  alert(T().impDone(rows.length));
+  if(j&&j.ok){alert(T().impDone(j.count!=null?j.count:rows.length));}
+  else if(j&&j.error==='unauthorized'){alert(T().impUnauthorized);}
+  else if(j){alert(T().impNeedV3);}
+  else{alert(T().impDone(rows.length));}
  }catch(e){alert(T().impFail);}
 }
 buildCharts();fullRender();(async()=>{await loadData();fullRender();})();
