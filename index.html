@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contract Agreement Dashboard — SHC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f3f5f8; --card:#fff; --ink:#1f2733; --muted:#64748b; --line:#e5e9f0;
+  --brand:#1f3050; --brand2:#3a5a8c; --brand3:#2c4468;
+  --green:#2f855a; --greenbg:#e3f2ea; --amber:#b7791f; --amberbg:#f7ecd6;
+  --red:#c53030; --redbg:#fbe4e4; --blue:#3a5a8c; --bluebg:#e5ebf4;
+  --gray:#64748b; --graybg:#eef1f5; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);padding:20px;line-height:1.45}
+.wrap{max-width:1360px;margin:0 auto}
+header.top{background:linear-gradient(120deg,#0f005f,#1c0a82);color:#fff;border-radius:var(--radius);
+  padding:20px 26px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;box-shadow:0 6px 22px rgba(15,0,95,.28)}
+.brand{display:flex;align-items:center;gap:14px}
+.logochip{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:10px;padding:7px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top h1{font-size:20px;font-weight:800;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85;margin-top:3px}
+.hright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.asof{font-size:12px;opacity:.85;text-align:right;line-height:1.5}
+.langsel{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:2px}
+.hbtn{border:none;background:#fff;color:var(--brand);font-family:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:#eef1f7}
+.hbtn.ghost2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hbtn.ghost2:hover{background:rgba(255,255,255,.24)}
+#btnLogin.out{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.langbox{background:#fff;color:var(--brand);border:none;border-radius:999px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.addbtn{border:none;background:#fff;color:var(--brand);font-family:inherit;font-weight:800;font-size:13px;padding:9px 15px;border-radius:999px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);display:inline-flex;gap:6px;align-items:center}
+.addbtn:hover{background:#f2effe}
+.addbtn.gear{padding:9px 12px;font-size:15px}
+.conn{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+.conn.on{background:#d1fae5;color:#065f46}.conn.off{background:rgba(255,255,255,.2);color:#fff}.conn.err{background:#fde68a;color:#92400e}
+.lock{font-size:12px}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid var(--brand2);cursor:pointer;transition:.15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.09)}
+.kpi.active{outline:2px solid var(--brand2);outline-offset:1px}
+.kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700;min-height:26px}
+.kpi .val{font-size:30px;font-weight:800;margin-top:4px;line-height:1}
+.k-total{border-color:#1f3050}.k-vendor{border-color:#3a5a8c}.k-cust{border-color:#5b7aa8}
+.k-active{border-color:var(--green)}.k-soon{border-color:var(--amber)}.k-exp{border-color:var(--red)}
+
+.controls{background:var(--card);border-radius:var(--radius);padding:14px 18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.fg select,.fg input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink);font-family:inherit;min-width:150px}
+.fg input{min-width:210px}
+.fg.reset{margin-left:auto}
+.btn{padding:9px 16px;border:none;border-radius:8px;background:var(--brand2);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--brand3)}
+.btn.ghost{background:#fff;color:var(--brand2);border:1px solid var(--brand2)}
+.btn.ghost:hover{background:#f2effe}
+
+.charts{display:grid;grid-template-columns:1.05fr 1.35fr 1.6fr;gap:14px;margin-bottom:14px}
+.charts2{display:grid;grid-template-columns:1.3fr 1.3fr 1.4fr;gap:14px;margin-bottom:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font-size:13px;font-weight:800;margin-bottom:12px;color:var(--ink)}
+.card canvas{max-height:250px}
+.attn{max-height:266px;overflow:auto}.attn ul{list-style:none}
+.attn li{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid #f1f5f9;font-size:12.5px}
+.attn li:last-child{border-bottom:none}.attn .an{font-weight:600}
+.attn .ad{white-space:nowrap;font-weight:700}.attn .ad.over{color:var(--red)}.attn .ad.soon{color:var(--amber)}
+
+.tablewrap{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tablewrap .th{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.tablewrap h3{font-size:14px;font-weight:800}
+.thctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.count{font-size:12px;color:var(--muted)}
+.tscroll{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+thead th{text-align:left;padding:10px;border-bottom:2px solid var(--line);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:800;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;background:#f1f5f9;z-index:3}
+thead th:hover{color:var(--ink)}thead th .ar{opacity:.4;font-size:9px}
+thead th:first-child{left:0;z-index:4}
+tbody td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top;background:#fff}
+tbody td:first-child{position:sticky;left:0;background:#fff;z-index:2;font-weight:600}
+tbody tr:hover td{background:#f8fafc}
+.name{font-weight:600}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-Vendor{background:#dbe4f0;color:#2c4468}.b-Customer{background:#e9edf3;color:#566a88}
+.b-ACTIVE{background:var(--greenbg);color:var(--green)}.b-EXPIRING{background:var(--amberbg);color:var(--amber)}
+.b-EXPIRED{background:var(--redbg);color:var(--red)}.b-OPEN{background:var(--bluebg);color:var(--blue)}
+.b-NOINFO{background:var(--graybg);color:var(--gray)}
+.period{white-space:nowrap;font-variant-numeric:tabular-nums}.period small{color:var(--muted)}
+.remark{color:var(--muted);max-width:180px}
+.tagnew{display:inline-block;font-size:9px;font-weight:800;background:var(--brand2);color:#fff;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle}
+.delx{cursor:pointer;color:var(--red);font-weight:800;border:none;background:none;font-size:14px}
+.editx{cursor:pointer;color:var(--brand2);font-weight:800;border:none;background:none;font-size:13px}
+.nextcol{color:var(--muted);max-width:170px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:center}
+
+.modal{position:fixed;inset:0;background:rgba(30,41,59,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:var(--radius);padding:24px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{font-size:18px;font-weight:800;margin-bottom:4px}
+.mbox .mdesc{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.mgrid{display:grid;grid-template-columns:1fr;gap:12px}
+.mfield{display:flex;flex-direction:column;gap:4px}.mfield.full{grid-column:1/-1}
+.mfield label{font-size:12px;font-weight:700;color:var(--ink)}
+.mfield input,.mfield select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink)}
+.mhint{font-size:11px;color:var(--muted)}
+.mact{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.pwbox{text-align:center;padding:8px 0}
+.pwbox .pwicon{font-size:30px}
+.pwbox input{margin-top:12px;text-align:center;letter-spacing:2px}
+.pwerr{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
+@media(max-width:1100px){.charts,.charts2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.mgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div><h1 id="t-title">Contract Agreement Dashboard</h1><div class="sub" id="t-sub"></div></div>
+    </div>
+    <div class="hright">
+      <div class="asof"><span id="t-asoftotal"></span><br><span id="t-asofdate"></span></div>
+      <span class="conn off" id="conn"></span>
+      <button class="hbtn" id="btnLogin"><span id="t-login">Login</span></button>
+      <button class="hbtn" id="openAdd"><span id="t-addbtn">Tambah Kontrak</span></button>
+      <button class="hbtn" id="btnImport"><span id="t-import">Import Excel</span></button>
+      <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none">
+      <button class="hbtn ghost2" id="btnRefresh"><span id="t-refresh">Segarkan</span></button>
+      <select id="langSelect" class="langbox"><option value="id">ID</option><option value="en">EN</option><option value="ko">KO</option></select>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi k-total" data-kpi="all"><div class="lbl" id="l-total"></div><div class="val" id="k-total">0</div></div>
+    <div class="kpi k-vendor" data-kpi="Vendor"><div class="lbl" id="l-vendor"></div><div class="val" id="k-vendor">0</div></div>
+    <div class="kpi k-cust" data-kpi="Customer"><div class="lbl" id="l-cust"></div><div class="val" id="k-cust">0</div></div>
+    <div class="kpi k-active" data-kpi="ACTIVE"><div class="lbl" id="l-active"></div><div class="val" id="k-active">0</div></div>
+    <div class="kpi k-soon" data-kpi="EXPIRING"><div class="lbl" id="l-soon"></div><div class="val" id="k-soon">0</div></div>
+    <div class="kpi k-exp" data-kpi="EXPIRED"><div class="lbl" id="l-exp"></div><div class="val" id="k-exp">0</div></div>
+  </section>
+
+  <section class="controls">
+    <div class="fg"><label id="l-search"></label><input id="f-search" type="text"></div>
+    <div class="fg"><label id="l-fparty"></label><select id="f-party"></select></div>
+    <div class="fg"><label id="l-fstatus"></label><select id="f-status"></select></div>
+    <div class="fg"><label id="l-fbiz"></label><select id="f-biz"></select></div>
+    <div class="fg"><label id="l-fpic"></label><select id="f-pic"></select></div>
+    <div class="fg reset"><label>&nbsp;</label><button class="btn ghost" id="f-reset"></button></div>
+  </section>
+
+  <section class="charts">
+    <div class="card"><h3 id="c1t"></h3><canvas id="c-status"></canvas></div>
+    <div class="card"><h3 id="c2t"></h3><canvas id="c-biz"></canvas></div>
+    <div class="card"><h3 id="c3t"></h3><canvas id="c-exp"></canvas></div>
+  </section>
+  <section class="charts2">
+    <div class="card"><h3 id="c4t"></h3><canvas id="c-pic"></canvas></div>
+    <div class="card"><h3 id="c5t"></h3><canvas id="c-cat"></canvas></div>
+    <div class="card"><h3 id="c6t"></h3><div class="attn"><ul id="attn-list"></ul></div></div>
+  </section>
+
+  <section class="tablewrap">
+    <div class="th"><h3 id="tbl-title"></h3>
+      <div class="thctrl"><span class="count" id="tbl-count"></span>
+        <button class="btn" id="exportBtn">⭳ <span id="t-export"></span></button></div>
+    </div>
+    <div class="tscroll"><table><thead><tr id="thead-row"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="empty" id="empty" style="display:none"></div>
+  </section>
+  <footer><span id="foot"></span></footer>
+</div>
+
+<div class="modal" id="addModal">
+  <div class="mbox">
+    <div id="pwGate">
+      <div class="pwbox">
+        <h2 id="pw-title" style="margin-top:8px"></h2>
+        <div class="mdesc" id="pw-desc"></div>
+        <input id="pw-input" type="password" autocomplete="off">
+        <div class="pwerr" id="pw-err"></div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:6px">
+          <button class="btn ghost" id="pw-cancel"></button>
+          <button class="btn" id="pw-ok"></button>
+        </div>
+      </div>
+    </div>
+    <div id="addForm" style="display:none">
+      <h2 id="m-title"></h2><div class="mdesc" id="m-desc"></div>
+      <div class="mgrid">
+        <div class="mfield"><label id="m-party"></label><select id="a-party"><option>Vendor</option><option>Customer</option></select></div>
+        <div class="mfield"><label id="m-pic"></label><input id="a-pic" value="Gibran - "></div>
+        <div class="mfield full"><label id="m-name"></label><input id="a-name"></div>
+        <div class="mfield"><label id="m-biz"></label><input id="a-biz"></div>
+        <div class="mfield"><label id="m-related"></label><input id="a-related"></div>
+        <div class="mfield full"><label id="m-dur"></label><input id="a-dur" placeholder="1 January 2026 - 31 December 2026"><span class="mhint" id="m-durhint"></span></div>
+        <div class="mfield full"><label id="m-remark"></label><input id="a-remark"></div>
+        <div class="mfield full"><label id="m-next"></label><input id="a-next" placeholder="mis. April 2027 - March 2028 (sedang diproses)"></div>
+      </div>
+      <div class="mact"><button class="btn ghost" id="a-cancel"></button><button class="btn" id="a-save"></button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="setModal"><div class="mbox">
+  <h2 id="s-title"></h2><div class="mdesc" id="s-desc"></div>
+  <div class="mfield full"><label id="s-url-l"></label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec"><span class="mhint" id="s-hint"></span></div>
+  <div class="mact"><button class="btn ghost" id="s-cancel"></button><button class="btn" id="s-save"></button></div>
+</div></div>
+
+<script>
+/* ===== password for Legal PIC input (change here if needed) ===== */
+const ADD_PW = "shc2026";
+
+const BASE = [{"no": 1, "party": "Customer", "name": "PT Changshin Indonesia", "business": "Shoes Manufacturing", "related": "Purchasing, Operational (Rent Office)", "pic": "Ria - Management", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 2, "party": "Customer", "name": "PT Changshin Reksa Jaya", "business": "Shoes Manufacturing", "related": "Audit Nike", "pic": "Gibran - Ria", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 3, "party": "Customer", "name": "PT Changshin Reksa Jaya", "business": "Shoes Manufacturing", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 4, "party": "Customer", "name": "PT TKG Taekwang Indonesia", "business": "Shoes Manufacturing", "related": "General Supply", "pic": "Gibran - Mela", "duration_raw": "1 January 2025 - 31 December 2025", "remark": "New Update", "start": "2025-01-01", "end": "2025-12-31", "kind": "dated", "sc": "EXPIRED"}, {"no": 5, "party": "Customer", "name": "PT TKG Taekwang Cirebon", "business": "Shoes Manufacturing", "related": "General Supply", "pic": "Gibran - Mela", "duration_raw": "1 January 2025 - 31 December 2025", "remark": "", "start": "2025-01-01", "end": "2025-12-31", "kind": "dated", "sc": "EXPIRED"}, {"no": 6, "party": "Vendor", "name": "PT Indo Nan Pao Resins Chemical", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "June 2025 - July 2026", "remark": "New Update Tax Rate Weekly", "start": "2025-06-01", "end": "2026-07-31", "kind": "dated", "sc": "EXPIRING"}, {"no": 7, "party": "Vendor", "name": "PT Pratama Jaya Engineering", "business": "Project", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 8, "party": "Vendor", "name": "PT Bumyang Air Conditioning Indonesia", "business": "Chiller", "related": "MEP", "pic": "Gibran - Tanto", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 9, "party": "Vendor", "name": "PT Morning Dew Indonesia", "business": "Water treatment", "related": "MEP", "pic": "Gibran - Tanto", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 10, "party": "Vendor", "name": "PT Toyota Astra Financial Services", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "Toyota Voxy (1 Februari 2023 - 31 January 2026)", "remark": "", "start": "2023-02-01", "end": "2026-01-31", "kind": "dated", "sc": "EXPIRED"}, {"no": 11, "party": "Vendor", "name": "PT Toyota Astra Financial Services", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "Toyota Fortuner (26 February 2022 - 26 February 2025)", "remark": "Contract Ends", "start": "2022-02-26", "end": "2025-02-26", "kind": "dated", "sc": "EXPIRED"}, {"no": 12, "party": "Vendor", "name": "PT Toyota Astra Financial Services", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "Toyota Innova (26 February 2022 - 26 February 2025)", "remark": "Contract Ends", "start": "2022-02-26", "end": "2025-02-26", "kind": "dated", "sc": "EXPIRED"}, {"no": 13, "party": "Vendor", "name": "PT Alam Jaya Karawang B 9912 FXY", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "B 9912 FXY (16 May 2024 - 15 May 2027)", "remark": "", "start": "2024-05-16", "end": "2027-05-15", "kind": "dated", "sc": "ACTIVE"}, {"no": 14, "party": "Vendor", "name": "PT Alam Jaya Karawang B 9913 FXY", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "B 9913 FXY (16 May 2024 - 15 May 2027)", "remark": "", "start": "2024-05-16", "end": "2027-05-15", "kind": "dated", "sc": "ACTIVE"}, {"no": 15, "party": "Vendor", "name": "PT Alam Jaya Karawang T 9723 DG", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "( 15 April 2026 - 14 April 2027 )", "remark": "", "start": "2026-04-15", "end": "2027-04-14", "kind": "dated", "sc": "ACTIVE"}, {"no": 16, "party": "Vendor", "name": "PT Alam Jaya Karawang", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "T 9424 DL (1 January 2025 - 31 December 2025)", "remark": "", "start": "2025-01-01", "end": "2025-12-31", "kind": "dated", "sc": "EXPIRED"}, {"no": 17, "party": "Vendor", "name": "PT Alam Jaya Karawang B 9597 FXU", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "( 8 Februari 2026 - 7 Februari 2027 )", "remark": "", "start": "2026-02-08", "end": "2027-02-07", "kind": "dated", "sc": "ACTIVE"}, {"no": 18, "party": "Vendor", "name": "PT Puri Widya Utama (PURI)", "business": "Security Outsourcing", "related": "Operational (Security)", "pic": "Gibran", "duration_raw": "14 June 2024 - 13 June 2025", "remark": "Contract Done 14 June 2025 - 13 June 2026", "start": "2024-06-14", "end": "2025-06-13", "kind": "dated", "sc": "EXPIRED"}, {"no": 19, "party": "Vendor", "name": "PT Wenang Palm Solusindo", "business": "Water supply", "related": "Purchase GA", "pic": "Gibran", "duration_raw": "06 May 2024 - 05 May 2025", "remark": "", "start": "2024-05-06", "end": "2025-05-05", "kind": "dated", "sc": "EXPIRED"}, {"no": 20, "party": "Vendor", "name": "PT Internusa Technology", "business": "Office IT equipment", "related": "Operational (Internet)", "pic": "Gibran", "duration_raw": "1 February 2024 - 31 January 2027", "remark": "", "start": "2024-02-01", "end": "2027-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 21, "party": "Vendor", "name": "PT Aufa Jaya", "business": "Rent Copy machine", "related": "Operational (Photocopy machine)", "pic": "Gibran", "duration_raw": "3 December 2024 - 3 December 2025", "remark": "", "start": "2024-12-03", "end": "2025-12-03", "kind": "dated", "sc": "EXPIRED"}, {"no": 22, "party": "Vendor", "name": "PT Pestindo Mandiri Utama", "business": "Office pest control", "related": "Operational (Pest Control)", "pic": "Gibran", "duration_raw": "Update contract 2nd (14 Agustus 2025 - 13 Agustus 2026)", "remark": "", "start": "2025-08-14", "end": "2026-08-13", "kind": "dated", "sc": "EXPIRING"}, {"no": 23, "party": "Vendor", "name": "PT Karya Gemilang Indonesia", "business": "Security seal (Sales)", "related": "Purchasing GA", "pic": "Gibran - Tedi", "duration_raw": "According to the agreement of the Parties", "remark": "", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 24, "party": "Vendor", "name": "PT Han Young Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "Update Contract 2nd February 2026 - End January 2027", "remark": "", "start": "2026-02-01", "end": "2027-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 25, "party": "Vendor", "name": "PT Tri Metric Indonesia", "business": "Glue and Rubber Industry", "related": "Purchase GA", "pic": "Gibran - Tedi", "duration_raw": "Drafting", "remark": "", "start": null, "end": null, "kind": "other", "sc": "NOINFO"}, {"no": 26, "party": "Vendor", "name": "CV Sinar Surya Kencana", "business": "Tondaus Industry", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 27, "party": "Vendor", "name": "PT Anaszaen", "business": "Trading", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 28, "party": "Vendor", "name": "PT Firdaus Jaya Indonesia", "business": "Workshop Machine", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 29, "party": "Vendor", "name": "PT Hoja Indonesia", "business": "Product and Parts Manufacturing", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 30, "party": "Vendor", "name": "PT Mandiri Grafis", "business": "Digital Printing", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 31, "party": "Vendor", "name": "PT Surya Mega Abadi", "business": "Cutting Board", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 32, "party": "Vendor", "name": "CV Tembong Agung Cikarang", "business": "Masking Tape", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 33, "party": "Vendor", "name": "PT Iniled Indonesia Industri", "business": "Trading", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 34, "party": "Vendor", "name": "CV Daya Cipta Solusi", "business": "IT, Computer", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 35, "party": "Vendor", "name": "PT Ranaru Solusindo Industri", "business": "Safety Supply", "related": "Purchase GA", "pic": "Gibran - Arul", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 36, "party": "Vendor", "name": "PT Raka Jaya Metalindo", "business": "Workshop Machine", "related": "MEP", "pic": "Gibran - Daus", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 37, "party": "Vendor", "name": "PT Kukdong Perdana Mulia", "business": "Machine Industry", "related": "MEP", "pic": "Gibran - Daus", "duration_raw": "According to the agreement of the Parties", "remark": "Each Party can terminate the Agreement by providing 30 calendar days' notice", "start": null, "end": null, "kind": "openended", "sc": "OPEN"}, {"no": 38, "party": "Vendor", "name": "PT Henkel Footwear Speciality Adhesives", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 39, "party": "Vendor", "name": "PT Dian Santosa Transportindo", "business": "Trucking Inland", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "6 months (End November 2025)", "remark": "Termination", "start": "2025-11-30", "end": null, "kind": "signonly", "sc": "ACTIVE"}, {"no": 40, "party": "Vendor", "name": "PT Sambu Fine Chemical Koin", "business": "Project", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "Project selesai", "remark": "", "start": null, "end": null, "kind": "other", "sc": "NOINFO"}, {"no": 41, "party": "Vendor", "name": "PT Growrich Indonesia", "business": "Project", "related": "GA", "pic": "Gibran - Tedi", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 42, "party": "Vendor", "name": "CV. Polindo Jaya", "business": "Trucking Inland", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "6 months (End November 2025)", "remark": "Update Contract (November 2025 - May 2026)", "start": "2025-11-30", "end": null, "kind": "signonly", "sc": "ACTIVE"}, {"no": 43, "party": "Vendor", "name": "PT Fengtay Indonesia Enterprise", "business": "Safety Equipment, GA", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 44, "party": "Vendor", "name": "PT Buwon Vina Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "April 2026 - End of March 2027", "remark": "Tax Rate Monthly", "start": "2026-04-01", "end": "2027-03-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 45, "party": "Vendor", "name": "PT Groz Beckert Indonesia", "business": "Needle Industry", "related": "MEP", "pic": "Gibran - Tanto", "duration_raw": "Sign 21 March 2025", "remark": "", "start": "2025-03-21", "end": null, "kind": "signonly", "sc": "ACTIVE"}, {"no": 46, "party": "Vendor", "name": "PT Sung Lim Indonesia Jaya", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "April 2026 - April 2027", "remark": "Tax Rate Weekly", "start": "2026-04-01", "end": "2027-04-30", "kind": "dated", "sc": "ACTIVE"}, {"no": 47, "party": "Vendor", "name": "PT Rainbow Star Indonesia", "business": "", "related": "MRO", "pic": "Gibran - Arul", "duration_raw": "Sign Contract 21 February 2025", "remark": "", "start": "2025-02-21", "end": null, "kind": "signonly", "sc": "ACTIVE"}, {"no": 48, "party": "Vendor", "name": "PT Delijaya Global", "business": "", "related": "MRO", "pic": "Gibran - Arul", "duration_raw": "Sign Contract 14 February 2025", "remark": "", "start": "2025-02-14", "end": null, "kind": "signonly", "sc": "ACTIVE"}, {"no": 49, "party": "Vendor", "name": "PT Serim Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "March 2026 - End Feb 2027", "remark": "Tax Rate Weekly", "start": "2026-03-01", "end": "2027-02-28", "kind": "dated", "sc": "ACTIVE"}, {"no": 50, "party": "Vendor", "name": "PT Sky Foam", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "February 2026 - End January 2027", "remark": "Tax Rate Monthly", "start": "2026-02-01", "end": "2027-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 51, "party": "Vendor", "name": "PT Kyungsung Indo Jaya", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "June 1 2026 - 31 June 2027", "remark": "Tax Rate Monthly", "start": "2026-06-01", "end": "2027-06-30", "kind": "dated", "sc": "ACTIVE"}, {"no": 52, "party": "Vendor", "name": "PT Asia Chemical Industry", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "25 Mei 2026 - 24 Mei 2027", "remark": "Tax Rate Monthly", "start": "2026-05-25", "end": "2027-05-24", "kind": "dated", "sc": "ACTIVE"}, {"no": 53, "party": "Vendor", "name": "PT Mitra CMB Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "July 1 2026 - Juny 30 2027", "remark": "Termination", "start": "2026-07-01", "end": "2027-06-30", "kind": "dated", "sc": "ACTIVE"}, {"no": 54, "party": "Vendor", "name": "PT Grand Chemical Indonesia (Drafting)", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "", "remark": "Tax Rate Weekly", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 55, "party": "Vendor", "name": "PT Mitra Semesta Lemindo", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "28 Juy 2025 - 27 July 2026", "remark": "Tax Rate Weekly", "start": "2025-07-28", "end": "2026-07-27", "kind": "dated", "sc": "EXPIRING"}, {"no": 56, "party": "Vendor", "name": "PT Jing Peng Indonesia", "business": "Rack", "related": "Warehouse", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 57, "party": "Vendor", "name": "PT Kaizhuo Technology Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "June 1 2026 - May 31 2027", "remark": "", "start": "2026-06-01", "end": "2027-05-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 58, "party": "Vendor", "name": "PT Prima Qualiti Rakata", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "1 Juni 2026 - 30 Mei 2027", "remark": "Tax Rate Monthly", "start": "2026-06-01", "end": "2027-05-30", "kind": "dated", "sc": "ACTIVE"}, {"no": 59, "party": "Vendor", "name": "PT Multi Citra Chemindo Nusa", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "June 19 2026 - June 18 2027", "remark": "Tax Rate Monthly", "start": "2026-06-19", "end": "2027-06-18", "kind": "dated", "sc": "ACTIVE"}, {"no": 60, "party": "Vendor", "name": "PT General Chem", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "June 2025 - 1 June 2026", "remark": "Tax Rate Weekly", "start": "2025-06-01", "end": "2026-06-01", "kind": "dated", "sc": "EXPIRED"}, {"no": 61, "party": "Vendor", "name": "PT Rainbow Star Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "July2025 - 15 Juli 2027", "remark": "Tax Rate Weekly", "start": "2025-07-01", "end": "2027-07-15", "kind": "dated", "sc": "ACTIVE"}, {"no": 62, "party": "Vendor", "name": "PT RLC Indonesia", "business": "Warehouse Logistics", "related": "PDPLB", "pic": "Gibran", "duration_raw": "August 2025 - End July 2028", "remark": "", "start": "2025-08-01", "end": "2028-07-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 63, "party": "Customer", "name": "Qingdao Chang Shin Shoes Co., Ltd", "business": "PDPLB", "related": "PDPLB", "pic": "Gibran", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 64, "party": "Customer", "name": "Chang Shin Viet Nam Co.,Ltd", "business": "PDPLB", "related": "PDPLB", "pic": "Gibran", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 65, "party": "Customer", "name": "PT Hankook Tire Indonesia", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 66, "party": "Customer", "name": "PT Y-C Tec Indonesia", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 67, "party": "Customer", "name": "PT Outdoor Footwear Network", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 68, "party": "Customer", "name": "PT Hanjin Insole Indonesia", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 69, "party": "Customer", "name": "PT Lestari Inovasi Konstruksi (LIK)", "business": "BRC Fent", "related": "PDPLB", "pic": "Gibran", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 70, "party": "Customer", "name": "PT Alam Jaya Karawang", "business": "Car Rent", "related": "Management", "pic": "Gibran", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 71, "party": "Customer", "name": "PT Changshin Reksa Jaya", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 72, "party": "Customer", "name": "PT Jing Peng Indonesia", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 73, "party": "Vendor", "name": "Eco Laser, Co. Ltd", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 74, "party": "Vendor", "name": "Guangdong Jin Yue Lai Automation Equipment Co., Ltd", "business": "Machine Industry", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "PDPLB", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 75, "party": "Customer", "name": "PT. Fengtay Indonesia Enterprise", "business": "Green Leaf", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 76, "party": "Customer", "name": "PT. Y-C Tec Indonesia", "business": "Paper Core", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 77, "party": "Vendor", "name": "PT. Toyama Jaya Abadi", "business": "Hydrant Project", "related": "GA", "pic": "Gibran - Tedi", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 78, "party": "Vendor", "name": "PT. Dongsung Jakarta", "business": "Tanki PU", "related": "GA", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 79, "party": "Vendor", "name": "PT. Mitra Semesta Lemindo", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "28 July 2025 - 27 July 2026", "remark": "", "start": "2025-07-28", "end": "2026-07-27", "kind": "dated", "sc": "EXPIRING"}, {"no": 80, "party": "Vendor", "name": "PT. Dongsung Jakarta", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "July 2025 - June 2026", "remark": "", "start": "2025-07-01", "end": "2026-06-30", "kind": "dated", "sc": "EXPIRED"}, {"no": 81, "party": "Vendor", "name": "PT. Hanasta Dakara", "business": "Internet", "related": "PDPLB", "pic": "Gibran", "duration_raw": "November 2025 - October 2026", "remark": "", "start": "2025-11-01", "end": "2026-10-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 82, "party": "Vendor", "name": "PT. Cipta Nugraha Indonesia", "business": "E-Seal", "related": "PDPLB", "pic": "Gibran", "duration_raw": "November 2025 - October 2026", "remark": "Delivery process", "start": "2025-11-01", "end": "2026-10-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 83, "party": "Vendor", "name": "PT. Dongsung Chemical Indonesia", "business": "Tanki PU", "related": "Other Customers", "pic": "Gibran - Ria", "duration_raw": "November 2025 - October 2027", "remark": "", "start": "2025-11-01", "end": "2027-10-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 84, "party": "Vendor", "name": "PT Henkel Footwear and Speciality Adhesives", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "1 Februari 2025 - 31 January 2026", "remark": "", "start": "2025-02-01", "end": "2026-01-31", "kind": "dated", "sc": "EXPIRED"}, {"no": 85, "party": "Vendor", "name": "PT Aufa Jaya", "business": "Rent Copy machine", "related": "Operational (Photocopy machine)", "pic": "Gibran", "duration_raw": "3 February 2026 - 2 February 2027", "remark": "", "start": "2026-02-03", "end": "2027-02-02", "kind": "dated", "sc": "ACTIVE"}, {"no": 86, "party": "Vendor", "name": "PT Assems Indo", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "1 January 2026 - 30 January 2027", "remark": "", "start": "2026-01-01", "end": "2027-01-30", "kind": "dated", "sc": "ACTIVE"}, {"no": 87, "party": "Vendor", "name": "PT. Dongsung Chemical Indonesia", "business": "Chemical", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "March 2026 - March 2027", "remark": "", "start": "2026-03-01", "end": "2027-03-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 88, "party": "Vendor", "name": "PT. Donga Textille Indonesia", "business": "Textile", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "March 2026 - March 2027", "remark": "", "start": "2026-03-01", "end": "2027-03-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 89, "party": "Vendor", "name": "PT. DKSH", "business": "Machine", "related": "MEP", "pic": "Gibran - Baehaqi", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 90, "party": "Vendor", "name": "PT. Sandol Textille Indonesia", "business": "Textile", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "January 2026 - January 2027", "remark": "", "start": "2026-01-01", "end": "2027-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 91, "party": "Vendor", "name": "PT. Cahari Sukses Sejati", "business": "Textile", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "February 2026 - End January 2027", "remark": "", "start": "2026-02-01", "end": "2027-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 92, "party": "Vendor", "name": "Roachling., Co. Ltd", "business": "Textile", "related": "Purchasing Standardization", "pic": "Gibran - Ria", "duration_raw": "February 2026 - End January 2028", "remark": "", "start": "2026-02-01", "end": "2028-01-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 93, "party": "Vendor", "name": "PT Chang Shin Indonesia", "business": "Rent Office", "related": "Operational", "pic": "Gibran", "duration_raw": "April 2026 - End of March 2027", "remark": "", "start": "2026-04-01", "end": "2027-03-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 94, "party": "Vendor", "name": "PT HD Forklift Indonesia", "business": "Stacker", "related": "Operational", "pic": "Gibran", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 95, "party": "Vendor", "name": "PT DFM Eng Indonesia", "business": "Stacker", "related": "Operational", "pic": "Gibran", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 96, "party": "Customer", "name": "PT Y-C Tec Indonesia", "business": "Mold Cleaner Machine", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 97, "party": "Vendor", "name": "Tietex Asia Co., Ltd", "business": "", "related": "PS", "pic": "Gibran - Ria", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}, {"no": 98, "party": "Vendor", "name": "Dewa Citra Sejati", "business": "PS", "related": "PS", "pic": "Gibran - Ria", "duration_raw": "April 2026 - End of March 2027", "remark": "", "start": "2026-04-01", "end": "2027-03-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 99, "party": "Vendor", "name": "Kodasindo Tatasarana", "business": "PS", "related": "PS", "pic": "Gibran - Ria", "duration_raw": "May 2026 - May 2027", "remark": "", "start": "2026-05-01", "end": "2027-05-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 100, "party": "Vendor", "name": "Idaman Era Mandiri", "business": "PS", "related": "PS", "pic": "Gibran - Ria", "duration_raw": "May 2026 - May 2027", "remark": "", "start": "2026-05-01", "end": "2027-05-31", "kind": "dated", "sc": "ACTIVE"}, {"no": 101, "party": "Vendor", "name": "PT Alam Jaya Karawang T 9364 DJ", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "(6 Mei 2026 - 5 Mei 2029)", "remark": "", "start": "2026-05-06", "end": "2029-05-05", "kind": "dated", "sc": "ACTIVE"}, {"no": 102, "party": "Vendor", "name": "PT Alam Jaya Karawang T 9365 DJ", "business": "Car Rent", "related": "Operational (Vehicle)", "pic": "Gibran", "duration_raw": "(6 Mei 2026 - 5 Mei 2029)", "remark": "", "start": "2026-05-06", "end": "2029-05-05", "kind": "dated", "sc": "ACTIVE"}, {"no": 103, "party": "Customer", "name": "PT Seng Dam Jaya Abadi", "business": "Machinery", "related": "Other Customers", "pic": "Gibran - Mela", "duration_raw": "", "remark": "", "start": null, "end": null, "kind": "unknown", "sc": "NOINFO"}];
+const TODAY=new Date(2026,6,22);
+const MONTHS_ID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const STATUS_ORDER=['ACTIVE','EXPIRING','EXPIRED','OPEN','NOINFO'];
+const STATUS_COLOR={ACTIVE:'#2f855a',EXPIRING:'#b7791f',EXPIRED:'#c53030',OPEN:'#3a5a8c',NOINFO:'#b6c0cf'};
+
+const I18N={
+ id:{title:'Contract Agreement Dashboard',sub:'PT. Seo Heung Indoraya · Data Vendor & Customer',
+  asoftotal:n=>'Total '+n+' kontrak',asofdate:'Per 22 Juli 2026',addbtn:'Tambah Kontrak',
+  total:'Total Kontrak',vendor:'Vendor',cust:'Customer',active:'Aktif',soon:'Akan Berakhir ≤90h',exp:'Berakhir',
+  search:'Cari nama / bisnis',fparty:'Jenis (Party)',fstatus:'Status Kontrak',fbiz:'Jenis Bisnis',fpic:'PIC',reset:'Reset Filter',all:'Semua',
+  c1:'Komposisi Status Kontrak',c2:'Top 10 Jenis Bisnis',c3:'Jadwal Kontrak Berakhir (12 bln ke depan)',
+  c4:'Beban Kontrak per PIC',c5:'Kontrak per Kategori (Related)',c6:'Perlu Perhatian — Akan/Sudah Berakhir',
+  tbl:'Daftar Kontrak',count:(a,b)=>'Menampilkan '+a+' dari '+b+' kontrak',export:'Export Excel',
+  empty:'Tidak ada kontrak yang cocok dengan filter.',
+  foot:'Status dihitung otomatis dari kolom Duration (patokan 22 Juli 2026). Data tambahan tersimpan di browser ini.',
+  cols:['No','Party','Nama','Jenis Bisnis','Related','PIC','Periode Kontrak','Next Agreement (Proses)','Status','Remark',''],
+  expUnit:'kontrak',
+  mtitle:'Tambah Kontrak',mdesc:'Formulir input Legal PIC. Data masuk ke tabel & analisa.',
+  mparty:'Party',mpic:'PIC',mname:'Nama Perusahaan',mbiz:'Jenis Bisnis',mrelated:'Related / Kategori',
+  mdur:'Durasi Kontrak',mdurhint:'Contoh: "1 January 2026 - 31 December 2026" atau "Sesuai kesepakatan"',
+  mremark:'Remark',mnext:'Next Contract Agreement (proses)',mtitleEdit:'Edit / Revisi Kontrak',refresh:'Segarkan',login:'Login',logout:'Keluar',imp:'Import Excel',impConfirm:n=>'Ganti SEMUA data dengan '+n+' baris dari Excel? Data lama (termasuk baris tambahan & kolom Next) akan ditimpa.',impDiff:(a,b,n,r)=>'Sebelum: '+a+' baris → Sesudah: '+b+' baris.  Nama baru: '+n+', Nama hilang: '+r+'.',impDone:n=>n+' baris berhasil diimpor.',impFail:'Gagal impor. Cek format file / koneksi.',impEmpty:'Tidak ada baris data terbaca.',impNoHeader:'Baris header (No/Name/Status) tidak ditemukan di file.',impNoConn:'Import butuh koneksi Google Sheets.',cancel:'Batal',save:'Simpan',
+  pwtitle:'Akses Terbatas',pwdesc:'Masukkan password untuk menambah kontrak.',pwph:'Password',unlock:'Buka',pwwrong:'Password salah.',
+  overdue:d=>'lewat '+d+'h',remain:d=>d+'h lagi',
+  status:{ACTIVE:'Aktif',EXPIRING:'Akan Berakhir',EXPIRED:'Berakhir',OPEN:'Sesuai Kesepakatan',NOINFO:'Tidak Ada Info'},
+  party:{Vendor:'Vendor',Customer:'Customer'},pw:{open:'Sesuai kesepakatan',to:'s/d',from:'mulai'},settTitle:'Koneksi Google Sheets',settDesc:'Tempel URL Web App (Apps Script) agar data tersimpan & tersinkron di Google Sheets. Kosongkan untuk mode lokal (browser ini).',settUrl:'Web App URL',settHint:'Langkah setup ada di file petunjuk yang disertakan.',connOn:'● Tersinkron (Sheets)',connOff:'○ Mode Lokal',connErr:'⚠ Sheet gagal dibaca',saveFail:'Gagal menyimpan ke Google Sheets. Cek koneksi & URL.',delFail:'Gagal menghapus di Google Sheets.',alertName:'Nama perusahaan wajib diisi.'},
+ en:{title:'Contract Agreement Dashboard',sub:'PT. Seo Heung Indoraya · Vendor & Customer Data',
+  asoftotal:n=>'Total '+n+' contracts',asofdate:'As of 22 Jul 2026',addbtn:'Add Contract',
+  total:'Total Contracts',vendor:'Vendor',cust:'Customer',active:'Active',soon:'Expiring ≤90d',exp:'Expired',
+  search:'Search name / business',fparty:'Party',fstatus:'Contract Status',fbiz:'Business Type',fpic:'PIC',reset:'Reset Filters',all:'All',
+  c1:'Contract Status Breakdown',c2:'Top 10 Business Types',c3:'Contract Expiry Schedule (next 12 mo)',
+  c4:'Contract Load per PIC',c5:'Contracts by Category (Related)',c6:'Needs Attention — Expiring / Expired',
+  tbl:'Contract List',count:(a,b)=>'Showing '+a+' of '+b+' contracts',export:'Export Excel',
+  empty:'No contracts match the current filters.',
+  foot:'Status is auto-computed from the Duration column (baseline 22 Jul 2026). Added rows are saved in this browser.',
+  cols:['No','Party','Name','Business Type','Related','PIC','Contract Period','Next Agreement (In Process)','Status','Remark',''],
+  expUnit:'contracts',
+  mtitle:'Add Contract',mdesc:'Legal PIC input form. Entries appear in the table & analytics.',
+  mparty:'Party',mpic:'PIC',mname:'Company Name',mbiz:'Business Type',mrelated:'Related / Category',
+  mdur:'Contract Duration',mdurhint:'e.g. "1 January 2026 - 31 December 2026" or "By agreement"',
+  mremark:'Remark',mnext:'Next Contract Agreement (in process)',mtitleEdit:'Edit / Revise Contract',refresh:'Refresh',login:'Login',logout:'Logout',imp:'Import Excel',impConfirm:n=>'Replace ALL data with '+n+' rows from Excel? Existing data (including added rows & the Next column) will be overwritten.',impDiff:(a,b,n,r)=>'Before: '+a+' rows → After: '+b+' rows.  New names: '+n+', Removed: '+r+'.',impDone:n=>n+' rows imported.',impFail:'Import failed. Check file format / connection.',impEmpty:'No data rows found.',impNoHeader:'Header row (No/Name/Status) not found in file.',impNoConn:'Import needs a Google Sheets connection.',cancel:'Cancel',save:'Save',
+  pwtitle:'Restricted Access',pwdesc:'Enter password to add a contract.',pwph:'Password',unlock:'Unlock',pwwrong:'Wrong password.',
+  overdue:d=>d+'d overdue',remain:d=>d+'d left',
+  status:{ACTIVE:'Active',EXPIRING:'Expiring Soon',EXPIRED:'Expired',OPEN:'By Agreement',NOINFO:'No Info'},
+  party:{Vendor:'Vendor',Customer:'Customer'},pw:{open:'By agreement',to:'until',from:'from'},settTitle:'Google Sheets Connection',settDesc:'Paste the Apps Script Web App URL to store & sync data in Google Sheets. Leave empty for local mode (this browser).',settUrl:'Web App URL',settHint:'See setup steps in the included guide.',connOn:'● Synced (Sheets)',connOff:'○ Local mode',connErr:'⚠ Sheet unreachable',saveFail:'Failed to save to Google Sheets. Check connection & URL.',delFail:'Failed to delete in Google Sheets.',alertName:'Company name is required.'},
+ ko:{title:'계약 협정 대시보드',sub:'PT. Seo Heung Indoraya · 공급업체 & 고객사 데이터',
+  asoftotal:n=>'총 '+n+'건 계약',asofdate:'2026년 7월 22일 기준',addbtn:'계약 추가',
+  total:'전체 계약',vendor:'공급업체',cust:'고객사',active:'진행중',soon:'만료 임박 ≤90일',exp:'만료됨',
+  search:'회사명 / 업종 검색',fparty:'구분',fstatus:'계약 상태',fbiz:'업종',fpic:'담당자',reset:'필터 초기화',all:'전체',
+  c1:'계약 상태 구성',c2:'업종 상위 10',c3:'계약 만료 일정 (향후 12개월)',
+  c4:'담당자별 계약 수',c5:'카테고리별 계약',c6:'주의 필요 — 만료 임박 / 만료',
+  tbl:'계약 목록',count:(a,b)=>b+'건 중 '+a+'건 표시',export:'엑셀 내보내기',
+  empty:'필터 조건에 맞는 계약이 없습니다.',
+  foot:'상태는 Duration 열에서 자동 계산됩니다 (기준일 2026-07-22). 추가된 항목은 이 브라우저에 저장됩니다.',
+  cols:['번호','구분','회사명','업종','카테고리','담당자','계약 기간','다음 계약 (진행중)','상태','비고',''],
+  expUnit:'건',
+  mtitle:'계약 추가',mdesc:'법무 담당자(Legal PIC) 입력 양식입니다. 표와 분석에 반영됩니다.',
+  mparty:'구분',mpic:'담당자',mname:'회사명',mbiz:'업종',mrelated:'카테고리',
+  mdur:'계약 기간',mdurhint:'예: "1 January 2026 - 31 December 2026" 또는 "By agreement"',
+  mremark:'비고',mnext:'다음 계약 (진행중)',mtitleEdit:'계약 수정 / 갱신',refresh:'새로고침',login:'로그인',logout:'로그아웃',imp:'엑셀 가져오기',impConfirm:n=>'엑셀의 '+n+'행으로 전체 데이터를 교체할까요? 기존 데이터(추가 행 및 Next 열 포함)가 덮어써집니다.',impDiff:(a,b,n,r)=>'이전: '+a+'행 → 이후: '+b+'행.  신규: '+n+', 삭제: '+r+'.',impDone:n=>n+'행을 가져왔습니다.',impFail:'가져오기 실패. 파일 형식/연결을 확인하세요.',impEmpty:'데이터 행이 없습니다.',impNoHeader:'헤더 행(No/Name/Status)을 찾을 수 없습니다.',impNoConn:'가져오기에는 Google Sheets 연결이 필요합니다.',cancel:'취소',save:'저장',
+  pwtitle:'접근 제한',pwdesc:'계약을 추가하려면 비밀번호를 입력하세요.',pwph:'비밀번호',unlock:'잠금 해제',pwwrong:'비밀번호가 틀렸습니다.',
+  overdue:d=>d+'일 초과',remain:d=>'D-'+d,
+  status:{ACTIVE:'진행중',EXPIRING:'만료 임박',EXPIRED:'만료됨',OPEN:'협의에 따름',NOINFO:'정보 없음'},
+  party:{Vendor:'공급업체',Customer:'고객사'},pw:{open:'협의에 따름',to:'~',from:'시작'},settTitle:'Google Sheets 연결',settDesc:'Apps Script 웹 앱 URL을 붙여넣으면 Google Sheets에 저장·동기화됩니다. 비워두면 로컬 모드(이 브라우저)입니다.',settUrl:'Web App URL',settHint:'설정 방법은 포함된 안내 파일을 참고하세요.',connOn:'● 동기화됨 (Sheets)',connOff:'○ 로컬 모드',connErr:'⚠ 시트 연결 실패',saveFail:'Google Sheets 저장 실패. 연결/URL을 확인하세요.',delFail:'Google Sheets 삭제 실패.',alertName:'회사명을 입력하세요.'}
+};
+let LANG='id';const T=()=>I18N[LANG];
+
+/* duration parser */
+const JM={january:1,jan:1,februari:2,february:2,feb:2,march:3,maret:3,mar:3,april:4,apr:4,may:5,mei:5,june:6,juni:6,juny:6,jun:6,july:7,juli:7,juy:7,jul:7,august:8,agustus:8,aug:8,september:9,sep:9,sept:9,october:10,oktober:10,oct:10,november:11,nov:11,december:12,desember:12,dec:12};
+const MRE=Object.keys(JM).sort((a,b)=>b.length-a.length).join('|');
+const lastDay=(y,m)=>m==12?new Date(y,11,31):new Date(y,m,0);
+const iso=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):null;
+function mk(y,m,d){const dt=new Date(y,m-1,d);return (dt.getMonth()===m-1)?dt:lastDay(y,m);}
+function parseOne(s,end){s=s.trim().replace(/[()]/g,'').trim();let m;
+ if((m=s.match(new RegExp('end\\s+of\\s+('+MRE+')\\s*(\\d{4})','i')))||(m=s.match(new RegExp('end\\s+('+MRE+')\\s*(\\d{4})','i'))))return lastDay(+m[2],JM[m[1].toLowerCase()]);
+ if(m=s.match(new RegExp('(\\d{1,2})\\s+('+MRE+')\\s*(\\d{4})','i')))return mk(+m[3],JM[m[2].toLowerCase()],+m[1]);
+ if(m=s.match(new RegExp('('+MRE+')\\s+(\\d{1,2})\\s+(\\d{4})','i')))return mk(+m[3],JM[m[1].toLowerCase()],+m[2]);
+ if(m=s.match(new RegExp('('+MRE+')\\s*(\\d{4})','i'))){const mo=JM[m[1].toLowerCase()],y=+m[2];return end?lastDay(y,mo):new Date(y,mo-1,1);}
+ return null;}
+function parseDuration(raw){if(!raw)return{start:null,end:null,kind:'unknown'};
+ const s=String(raw).trim(),low=s.toLowerCase();
+ if(low.includes('agreement of the parties')||low.includes('according to the agreement')||low.includes('sesuai kesepakatan')||low.includes('by agreement')||low.includes('협의'))return{start:null,end:null,kind:'openended'};
+ const cand=s.match(/\(([^)]*\d{4}[^)]*)\)/);const sp=cand?cand[1]:s;
+ const parts=sp.split(/\s*[-–—]\s*|\s+to\s+/);
+ if(parts.length>=2){const st=parseOne(parts[0],false),en=parseOne(parts[parts.length-1],true);if(st||en)return{start:iso(st),end:iso(en),kind:'dated'};}
+ const one=parseOne(s,false);if(one)return{start:iso(one),end:null,kind:'signonly'};
+ return{start:null,end:null,kind:'other'};}
+function statusCode(p){if(p.kind==='openended')return'OPEN';
+ if(p.end){const e=new Date(p.end+'T00:00:00');const d=Math.round((e-TODAY)/86400000);return d<0?'EXPIRED':(d<=90?'EXPIRING':'ACTIVE');}
+ if((p.kind==='dated'||p.kind==='signonly')&&p.start)return'ACTIVE';return'NOINFO';}
+
+/* ===== data layer: Google Sheets backend OR local browser ===== */
+let SHEETS_API_URL=(localStorage.getItem('shc_api_url')||'https://script.google.com/macros/s/AKfycbwrNClZFPL9f40i3FXuYV4JUuNnAKCpCFSBSYNcBp6KBaZsEuj9iSmhsac4Fue9Jn9qLg/exec').trim();
+let PW_USED='';let CONN='off';
+function loadExtras(){try{return JSON.parse(localStorage.getItem('shc_extra')||'[]')}catch(e){return[]}}
+function saveExtras(a){try{localStorage.setItem('shc_extra',JSON.stringify(a))}catch(e){}}
+function recFromSheet(r){const p=parseDuration(r.duration||'');
+ return {_id:String(r.id),added:(String(r.source||'').toLowerCase()==='added'),party:r.party||'',name:r.name||'',
+  business:r.business||'',related:r.related||'',pic:r.pic||'',duration_raw:r.duration||'',remark:r.remark||'',next:r.next||'',
+  start:p.start,end:p.end,kind:p.kind,sc:statusCode(p),source:r.source||'base'};}
+let DATA=[];
+function computeNo(list){DATA=list.map((r,i)=>({...r,no:i+1}));}
+function baseRows(){return BASE.map(r=>({...r,_id:'b'+r.no,added:false,source:'base'}));}
+computeNo(baseRows());
+async function loadData(){
+ if(SHEETS_API_URL){
+  try{const res=await fetch(SHEETS_API_URL,{method:'GET'});const j=await res.json();
+   if(j&&j.ok&&Array.isArray(j.rows)){computeNo(j.rows.map(recFromSheet));CONN='on';return;}
+   CONN='err';}catch(e){CONN='err';}
+  computeNo(baseRows());return;}
+ CONN='off';computeNo(baseRows().concat(loadExtras()));}
+async function reload(){await loadData();fillSelects();refresh();updateConnBadge();}
+function updateConnBadge(){const el=document.getElementById('conn');if(!el)return;const x=T();
+ el.className='conn '+CONN;el.textContent=CONN==='on'?x.connOn:(CONN==='err'?x.connErr:x.connOff);}
+
+function fmt(s){if(!s)return null;const d=new Date(s+'T00:00:00');return d.getDate()+' '+MONTHS_ID[d.getMonth()]+' '+d.getFullYear();}
+function periodCell(r){const w=T().pw;
+ if(r.kind==='openended')return '<small>'+w.open+'</small>';
+ if(r.start&&r.end)return fmt(r.start)+' &ndash; '+fmt(r.end);
+ if(r.end)return '<small>'+w.to+'</small> '+fmt(r.end);
+ if(r.start)return '<small>'+w.from+'</small> '+fmt(r.start);
+ return r.duration_raw?'<small>'+r.duration_raw+'</small>':'<small>&ndash;</small>';}
+const cnt=c=>DATA.filter(r=>r.sc===c).length;const partyCnt=p=>DATA.filter(r=>r.party===p).length;
+
+let state={party:'',status:'',biz:'',pic:'',search:'',sortKey:'no',sortDir:1};
+function uniq(k){return [...new Set(DATA.map(d=>d[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+function apply(){const q=state.search.toLowerCase();
+ return DATA.filter(r=>{if(state.party&&r.party!==state.party)return false;if(state.status&&r.sc!==state.status)return false;
+  if(state.biz&&r.business!==state.biz)return false;if(state.pic&&r.pic!==state.pic)return false;
+  if(q&&!((r.name||'').toLowerCase().includes(q)||(r.business||'').toLowerCase().includes(q)||(r.related||'').toLowerCase().includes(q)))return false;
+  return true;});}
+
+let charts={};
+function buildCharts(){
+ charts.status=new Chart(document.getElementById('c-status'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:STATUS_ORDER.map(s=>STATUS_COLOR[s]),borderWidth:2,borderColor:'#fff'}]},options:{plugins:{legend:{position:'right',labels:{font:{size:11,family:'Pretendard'},boxWidth:12}}},cutout:'58%'}});
+ charts.biz=new Chart(document.getElementById('c-biz'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#3a5a8c',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
+ charts.exp=new Chart(document.getElementById('c-exp'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderRadius:4}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+' '+T().expUnit}}},scales:{y:{ticks:{precision:0}}}}});
+ charts.pic=new Chart(document.getElementById('c-pic'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#5b7aa8',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
+ charts.cat=new Chart(document.getElementById('c-cat'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#90a7c4',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
+}
+function expBuckets(rows){const labels=[],keys=[];
+ for(let i=0;i<12;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);labels.push(MONTHS_ID[d.getMonth()]+" '"+String(d.getFullYear()).slice(2));keys.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+ const counts=keys.map(()=>0);rows.forEach(r=>{if(!r.end)return;const k=r.end.slice(0,7);const i=keys.indexOf(k);if(i>=0)counts[i]++;});
+ const soon=keys.map(k=>{const[y,m]=k.split('-').map(Number);return (new Date(y,m-1,15)-TODAY)/86400000<=90;});return{labels,counts,soon};}
+function topN(rows,key,n){const c={};rows.forEach(r=>{const v=r[key]||'(-)';c[v]=(c[v]||0)+1;});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n);}
+function updateCharts(rows){
+ charts.status.data.labels=STATUS_ORDER.map(s=>T().status[s]);charts.status.data.datasets[0].data=STATUS_ORDER.map(s=>rows.filter(r=>r.sc===s).length);charts.status.update();
+ const b=topN(rows,'business',10);charts.biz.data.labels=b.map(x=>x[0]);charts.biz.data.datasets[0].data=b.map(x=>x[1]);charts.biz.update();
+ const e=expBuckets(rows);charts.exp.data.labels=e.labels;charts.exp.data.datasets[0].data=e.counts;charts.exp.data.datasets[0].backgroundColor=e.soon.map(s=>s?'#b7791f':'#90a7c4');charts.exp.update();
+ const p=topN(rows,'pic',10);charts.pic.data.labels=p.map(x=>x[0]);charts.pic.data.datasets[0].data=p.map(x=>x[1]);charts.pic.update();
+ const c=topN(rows,'related',10);charts.cat.data.labels=c.map(x=>x[0]);charts.cat.data.datasets[0].data=c.map(x=>x[1]);charts.cat.update();
+ renderAttn(rows);}
+function renderAttn(rows){const at=rows.filter(r=>(r.sc==='EXPIRING'||r.sc==='EXPIRED')&&r.end).sort((a,b)=>a.end<b.end?-1:1);
+ const ul=document.getElementById('attn-list');
+ if(!at.length){ul.innerHTML='<li style="color:var(--muted)">—</li>';return;}
+ ul.innerHTML=at.map(r=>{const d=Math.round((new Date(r.end+'T00:00:00')-TODAY)/86400000);const cls=d<0?'over':'soon';const txt=d<0?T().overdue(-d):T().remain(d);
+  return '<li><span class="an">'+r.name+'</span><span class="ad '+cls+'">'+fmt(r.end)+' · '+txt+'</span></li>';}).join('');}
+
+function renderTable(rows){
+ const s=[...rows].sort((a,b)=>{if(state.sortKey==='no')return(a.no-b.no)*state.sortDir;
+  let x=a[state.sortKey==='status'?'sc':state.sortKey],y=b[state.sortKey==='status'?'sc':state.sortKey];
+  if(state.sortKey==='end'){x=a.end||'9999';y=b.end||'9999';}
+  x=(x||'').toString().toLowerCase();y=(y||'').toString().toLowerCase();return x<y?-1*state.sortDir:x>y?1*state.sortDir:0;});
+ document.getElementById('tbody').innerHTML=s.map(r=>`<tr>
+  <td>${r.no}${r.added?'<span class="tagnew">NEW</span>':''}</td>
+  <td><span class="badge b-${r.party}">${T().party[r.party]||r.party}</span></td>
+  <td class="name">${r.name}</td>
+  <td>${r.business||'<small>&ndash;</small>'}</td>
+  <td>${r.related||'<small>&ndash;</small>'}</td>
+  <td>${r.pic||'<small>&ndash;</small>'}</td>
+  <td class="period">${periodCell(r)}</td>
+  <td class="nextcol">${r.next?r.next:'<small>&ndash;</small>'}</td>
+  <td><span class="badge b-${r.sc}">${T().status[r.sc]}</span></td>
+  <td class="remark">${r.remark||''}${unlocked?' <button class="editx" data-edit="'+r._id+'" title="Edit">✎</button>':''}${(unlocked&&r.added)?' <button class="delx" data-del="'+r._id+'">✕</button>':''}</td></tr>`).join('');
+ document.getElementById('empty').style.display=s.length?'none':'block';
+ document.getElementById('tbl-count').textContent=T().count(s.length,DATA.length);
+ document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>delRow(b.dataset.del)));
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));}
+
+function renderKPIs(){document.getElementById('k-total').textContent=DATA.length;
+ document.getElementById('k-vendor').textContent=partyCnt('Vendor');document.getElementById('k-cust').textContent=partyCnt('Customer');
+ document.getElementById('k-active').textContent=cnt('ACTIVE');document.getElementById('k-soon').textContent=cnt('EXPIRING');document.getElementById('k-exp').textContent=cnt('EXPIRED');}
+function fillSelects(){
+ const set=(id,items,cur)=>{const s=document.getElementById(id);s.innerHTML='<option value="">'+T().all+'</option>'+items.map(i=>'<option'+(i===cur?' selected':'')+'>'+i+'</option>').join('');};
+ set('f-party',uniq('party'),state.party);
+ const st=document.getElementById('f-status');st.innerHTML='<option value="">'+T().all+'</option>'+STATUS_ORDER.map(c=>'<option value="'+c+'"'+(c===state.status?' selected':'')+'>'+T().status[c]+'</option>').join('');
+ set('f-biz',uniq('business'),state.biz);set('f-pic',uniq('pic'),state.pic);}
+function applyTexts(){const x=T();document.documentElement.lang=LANG;
+ document.getElementById('t-title').textContent=x.title;document.getElementById('t-sub').textContent=x.sub;
+ document.getElementById('t-asoftotal').textContent=x.asoftotal(DATA.length);document.getElementById('t-asofdate').textContent=x.asofdate;
+ document.getElementById('t-addbtn').textContent=x.addbtn;
+ document.getElementById('l-total').textContent=x.total;document.getElementById('l-vendor').textContent=x.vendor;document.getElementById('l-cust').textContent=x.cust;
+ document.getElementById('l-active').textContent=x.active;document.getElementById('l-soon').textContent=x.soon;document.getElementById('l-exp').textContent=x.exp;
+ document.getElementById('l-search').textContent=x.search;document.getElementById('f-search').placeholder=x.search;
+ document.getElementById('l-fparty').textContent=x.fparty;document.getElementById('l-fstatus').textContent=x.fstatus;document.getElementById('l-fbiz').textContent=x.fbiz;document.getElementById('l-fpic').textContent=x.fpic;
+ document.getElementById('f-reset').textContent=x.reset;
+ document.getElementById('c1t').textContent=x.c1;document.getElementById('c2t').textContent=x.c2;document.getElementById('c3t').textContent=x.c3;
+ document.getElementById('c4t').textContent=x.c4;document.getElementById('c5t').textContent=x.c5;document.getElementById('c6t').textContent=x.c6;
+ document.getElementById('tbl-title').textContent=x.tbl;document.getElementById('t-export').textContent=x.export;
+ document.getElementById('empty').textContent=x.empty;document.getElementById('foot').textContent=x.foot;
+ const keys=['no','party','name','business','related','pic','end','next','status','remark',''];
+ document.getElementById('thead-row').innerHTML=x.cols.map((c,i)=>'<th'+(keys[i]?' data-sort="'+keys[i]+'"':'')+'>'+c+(keys[i]?' <span class="ar">↕</span>':'')+'</th>').join('');
+ document.querySelectorAll('thead th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;state.sortDir=(state.sortKey===k)?-state.sortDir:1;state.sortKey=k;renderTable(apply());}));
+ document.getElementById('m-title').textContent=x.mtitle;document.getElementById('m-desc').textContent=x.mdesc;
+ document.getElementById('m-party').textContent=x.mparty;document.getElementById('m-pic').textContent=x.mpic;document.getElementById('m-name').textContent=x.mname;
+ document.getElementById('m-biz').textContent=x.mbiz;document.getElementById('m-related').textContent=x.mrelated;document.getElementById('m-dur').textContent=x.mdur;
+ document.getElementById('m-durhint').textContent=x.mdurhint;document.getElementById('m-remark').textContent=x.mremark;document.getElementById('m-next').textContent=x.mnext;document.getElementById('t-refresh').textContent=x.refresh;document.getElementById('t-import').textContent=x.imp;
+ document.getElementById('a-cancel').textContent=x.cancel;document.getElementById('a-save').textContent=x.save;
+ document.getElementById('pw-title').textContent=x.pwtitle;document.getElementById('pw-desc').textContent=x.pwdesc;
+ document.getElementById('pw-input').placeholder=x.pwph;document.getElementById('pw-cancel').textContent=x.cancel;document.getElementById('pw-ok').textContent=x.unlock;document.getElementById('s-title').textContent=x.settTitle;document.getElementById('s-desc').textContent=x.settDesc;document.getElementById('s-url-l').textContent=x.settUrl;document.getElementById('s-hint').textContent=x.settHint;document.getElementById('s-cancel').textContent=x.cancel;document.getElementById('s-save').textContent=x.save;updateConnBadge();document.getElementById('langSelect').value=LANG;updateAuthUI();}
+function refresh(){const rows=apply();renderKPIs();updateCharts(rows);renderTable(rows);document.getElementById('t-asoftotal').textContent=T().asoftotal(DATA.length);}
+function fullRender(){applyTexts();fillSelects();renderKPIs();updateCharts(apply());renderTable(apply());syncKpi();}
+
+document.getElementById('f-search').addEventListener('input',e=>{state.search=e.target.value;refresh();});
+document.getElementById('f-party').addEventListener('change',e=>{state.party=e.target.value;refresh();syncKpi();});
+document.getElementById('f-status').addEventListener('change',e=>{state.status=e.target.value;refresh();syncKpi();});
+document.getElementById('f-biz').addEventListener('change',e=>{state.biz=e.target.value;refresh();});
+document.getElementById('f-pic').addEventListener('change',e=>{state.pic=e.target.value;refresh();});
+document.getElementById('f-reset').addEventListener('click',()=>{state={party:'',status:'',biz:'',pic:'',search:'',sortKey:'no',sortDir:1};document.getElementById('f-search').value='';fillSelects();refresh();syncKpi();});
+document.querySelectorAll('.kpi').forEach(k=>k.addEventListener('click',()=>{const v=k.dataset.kpi;
+ if(v==='all'){state.party='';state.status='';}else if(v==='Vendor'||v==='Customer'){state.party=state.party===v?'':v;}else{state.status=state.status===v?'':v;}
+ fillSelects();refresh();syncKpi();}));
+function syncKpi(){document.querySelectorAll('.kpi').forEach(k=>{const v=k.dataset.kpi;k.classList.toggle('active',(v==='Vendor'||v==='Customer')?state.party===v:(v==='all'?false:state.status===v));});}
+document.getElementById('langSelect').addEventListener('change',e=>{LANG=e.target.value;fullRender();});
+
+/* modal + password gate */
+const modal=document.getElementById('addModal'),pwGate=document.getElementById('pwGate'),addForm=document.getElementById('addForm');
+let unlocked=false;
+let editingId=null;let loginOnly=false;
+function updateAuthUI(){const oa=document.getElementById('openAdd');if(oa)oa.style.display=unlocked?'':'none';const ib=document.getElementById('btnImport');if(ib)ib.style.display=unlocked?'':'none';const tl=document.getElementById('t-login');if(tl)tl.textContent=unlocked?T().logout:T().login;const bl=document.getElementById('btnLogin');if(bl)bl.classList.toggle('out',unlocked);}
+function doLogout(){unlocked=false;PW_USED='';updateAuthUI();refresh();}
+document.getElementById('btnLogin').addEventListener('click',()=>{if(unlocked){doLogout();}else{loginOnly=true;openModal();}});
+function openAdd(){editingId=null;loginOnly=false;['a-name','a-biz','a-related','a-dur','a-remark','a-next'].forEach(id=>document.getElementById(id).value='');document.getElementById('a-pic').value='Gibran - ';document.getElementById('a-party').value='Vendor';document.getElementById('m-title').textContent=T().mtitle;openModal();}
+function openEditor(id){const r=DATA.find(x=>String(x._id)===String(id));if(!r)return;editingId=id;loginOnly=false;document.getElementById('a-party').value=r.party;document.getElementById('a-name').value=r.name;document.getElementById('a-biz').value=r.business;document.getElementById('a-related').value=r.related;document.getElementById('a-pic').value=r.pic;document.getElementById('a-dur').value=r.duration_raw||'';document.getElementById('a-remark').value=r.remark;document.getElementById('a-next').value=r.next||'';document.getElementById('m-title').textContent=T().mtitleEdit;openModal();}
+function openModal(){modal.classList.add('open');if(unlocked){pwGate.style.display='none';addForm.style.display='block';}else{pwGate.style.display='block';addForm.style.display='none';document.getElementById('pw-input').value='';document.getElementById('pw-err').textContent='';setTimeout(()=>document.getElementById('pw-input').focus(),50);}}
+function closeModal(){modal.classList.remove('open');loginOnly=false;}
+document.getElementById('openAdd').addEventListener('click',openAdd);
+document.getElementById('pw-cancel').addEventListener('click',closeModal);
+document.getElementById('a-cancel').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+function tryUnlock(){if(document.getElementById('pw-input').value===ADD_PW){PW_USED=ADD_PW;unlocked=true;document.getElementById('pw-err').textContent='';updateAuthUI();refresh();if(loginOnly){loginOnly=false;closeModal();}else{pwGate.style.display='none';addForm.style.display='block';}}else{document.getElementById('pw-err').textContent=T().pwwrong;}}
+document.getElementById('pw-ok').addEventListener('click',tryUnlock);
+document.getElementById('pw-input').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
+document.getElementById('a-save').addEventListener('click',async()=>{
+ const name=document.getElementById('a-name').value.trim();if(!name){alert(T().alertName);return;}
+ const dur=document.getElementById('a-dur').value.trim();
+ const f={party:document.getElementById('a-party').value,name,business:document.getElementById('a-biz').value.trim(),
+  related:document.getElementById('a-related').value.trim(),pic:document.getElementById('a-pic').value.trim(),
+  duration:dur,remark:document.getElementById('a-remark').value.trim(),next:document.getElementById('a-next').value.trim()};
+ const btn=document.getElementById('a-save');btn.disabled=true;
+ try{
+  if(SHEETS_API_URL){const action=editingId?'update':'add';const payload={action,token:PW_USED,...f};if(editingId)payload.id=editingId;
+   await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});await loadData();}
+  else{const p=parseDuration(dur);let ex=loadExtras();
+   if(editingId){ex=ex.map(r=>r._id===editingId?{...r,...f,duration_raw:dur,start:p.start,end:p.end,kind:p.kind,sc:statusCode(p)}:r);}
+   else{ex.push({_id:'x'+Date.now(),added:true,source:'added',party:f.party,name:f.name,business:f.business,related:f.related,pic:f.pic,duration_raw:dur,remark:f.remark,next:f.next,start:p.start,end:p.end,kind:p.kind,sc:statusCode(p)});}
+   saveExtras(ex);computeNo(baseRows().concat(loadExtras()));}
+ }catch(e){alert(T().saveFail);}
+ btn.disabled=false;editingId=null;
+ ['a-name','a-biz','a-related','a-dur','a-remark','a-next'].forEach(id=>document.getElementById(id).value='');document.getElementById('a-pic').value='Gibran - ';document.getElementById('m-title').textContent=T().mtitle;
+ closeModal();fillSelects();refresh();updateConnBadge();});
+async function delRow(id){
+ if(SHEETS_API_URL){if(!PW_USED){openModal();return;}
+  try{await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',token:PW_USED,id})});await loadData();}catch(e){alert(T().delFail);}}
+ else{const ex=loadExtras().filter(r=>r._id!==id);saveExtras(ex);computeNo(baseRows().concat(loadExtras()));}
+ fillSelects();refresh();updateConnBadge();}
+
+/* export excel (original layout, cleaned/professional values) */
+document.getElementById('exportBtn').addEventListener('click',()=>{
+ const rows=apply();
+ const aoa=[['PT. Seo Heung Indoraya'],['Data List Vendor & Customer'],[],['Already have Contract'],
+  ['No','Status','Name','Type of Business','Related','Pic','Duration','Remark','Next Contract Agreement']];
+ rows.forEach((r,i)=>aoa.push([i+1,r.party,r.name,r.business,r.related,r.pic,r.duration_raw,r.remark,r.next||'']));
+ const ws=XLSX.utils.aoa_to_sheet(aoa);
+ ws['!cols']=[{wch:5},{wch:11},{wch:34},{wch:22},{wch:24},{wch:16},{wch:34},{wch:26},{wch:30}];
+ ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:8}},{s:{r:1,c:0},e:{r:1,c:8}}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Sheet1');
+ XLSX.writeFile(wb,'Contract_Agreement_SHC_'+(new Date().toISOString().slice(0,10))+'.xlsx');});
+
+/* settings modal wiring */
+const setModal=document.getElementById('setModal');
+const _os=document.getElementById('openSettings');if(_os)_os.addEventListener('click',()=>{document.getElementById('s-url').value=SHEETS_API_URL;setModal.classList.add('open');});
+document.getElementById('s-cancel').addEventListener('click',()=>setModal.classList.remove('open'));
+setModal.addEventListener('click',e=>{if(e.target===setModal)setModal.classList.remove('open');});
+document.getElementById('s-save').addEventListener('click',async()=>{SHEETS_API_URL=document.getElementById('s-url').value.trim();try{localStorage.setItem('shc_api_url',SHEETS_API_URL);}catch(e){}setModal.classList.remove('open');await reload();});
+document.getElementById('btnRefresh').addEventListener('click',()=>reload());
+setInterval(()=>{if(SHEETS_API_URL&&!document.querySelector('.modal.open'))reload();},60000);
+/* ===== Import Excel (Legal PIC) ===== */
+function denumJS(v){if(!v)return '';v=String(v);if(/\d+\.\s/.test(v)){return v.split(/\s*\d+\.\s*/).map(s=>s.trim()).filter(Boolean).join(', ');}return v.trim();}
+function fixTypoJS(v){if(!v)return '';return String(v).replace(/Textiile/g,'Textile').replace(/Manufactruring/g,'Manufacturing').replace(/Others Customers/g,'Other Customers').trim();}
+function normPicJS(v){if(!v)return '';return String(v).split(/\s*[-,]\s*/).map(s=>s.trim()).filter(Boolean).join(' - ');}
+document.getElementById('btnImport').addEventListener('click',()=>{if(!unlocked){loginOnly=true;openModal();return;}document.getElementById('importFile').click();});
+document.getElementById('importFile').addEventListener('change',handleImport);
+async function handleImport(ev){
+ const file=ev.target.files[0];if(!file)return;ev.target.value='';
+ try{
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf,{type:'array'});
+  const ws=wb.Sheets[wb.SheetNames[0]];
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+  let hr=-1;
+  for(let i=0;i<aoa.length;i++){const low=aoa[i].map(c=>String(c).trim().toLowerCase());if(low.includes('name')&&(low.includes('status')||low.some(x=>x.indexOf('duration')===0))){hr=i;break;}}
+  if(hr<0){alert(T().impNoHeader);return;}
+  const head=aoa[hr].map(c=>String(c).trim().toLowerCase());
+  const find=(...names)=>{for(const n of names){const i=head.indexOf(n);if(i>=0)return i;}for(let i=0;i<head.length;i++){for(const n of names){if(head[i].indexOf(n)===0)return i;}}return -1;};
+  const ci={party:find('status'),name:find('name'),business:find('type of bussiness','type of business','business'),
+    related:find('related'),pic:find('pic'),duration:find('duration'),remark:find('remark'),next:find('next contract agreement','next')};
+  const rows=[];
+  for(let i=hr+1;i<aoa.length;i++){
+   const r=aoa[i];const name=String(r[ci.name]||'').trim();if(!name)continue;
+   rows.push({party:String(r[ci.party]||'').trim(),name,business:fixTypoJS(r[ci.business]),
+    related:fixTypoJS(denumJS(r[ci.related])),pic:normPicJS(denumJS(r[ci.pic])),
+    duration:String(r[ci.duration]||'').trim(),remark:String(r[ci.remark]||'').trim(),
+    next:ci.next>=0?String(r[ci.next]||'').trim():''});
+  }
+  if(!rows.length){alert(T().impEmpty);return;}
+  if(!SHEETS_API_URL){alert(T().impNoConn);return;}
+  if(!PW_USED){loginOnly=true;openModal();return;}
+  const curSet=new Set(DATA.map(r=>r.name));const newSet=new Set(rows.map(r=>r.name));
+  const added=[...newSet].filter(n=>!curSet.has(n));const removed=[...curSet].filter(n=>!newSet.has(n));
+  let msg=T().impConfirm(rows.length)+'\n\n'+T().impDiff(DATA.length,rows.length,added.length,removed.length);
+  if(added.length)msg+='\n+ '+added.slice(0,6).join(', ')+(added.length>6?' …':'');
+  if(removed.length)msg+='\n- '+removed.slice(0,6).join(', ')+(removed.length>6?' …':'');
+  if(!confirm(msg))return;
+  const btn=document.getElementById('btnImport');btn.disabled=true;const old=document.getElementById('t-import').textContent;document.getElementById('t-import').textContent='...';
+  await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'replace',token:PW_USED,rows})});
+  await loadData();fillSelects();refresh();updateConnBadge();
+  btn.disabled=false;document.getElementById('t-import').textContent=old;
+  alert(T().impDone(rows.length));
+ }catch(e){alert(T().impFail);}
+}
+buildCharts();fullRender();(async()=>{await loadData();fullRender();})();
+</script>
+</body>
+</html>
