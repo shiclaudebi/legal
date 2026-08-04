@@ -64,6 +64,36 @@ header.top .sub{font-size:12.5px;opacity:.85;margin-top:3px}
 
 .charts{display:grid;grid-template-columns:1.05fr 1.35fr 1.6fr;gap:14px;margin-bottom:14px}
 .charts2{display:grid;grid-template-columns:1.3fr 1.3fr 1.4fr;gap:14px;margin-bottom:18px}
+.renewal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:var(--radius);padding:12px 18px;margin-bottom:16px;font-size:13.5px}
+.banner.warn{background:#fef3c7;color:#8a5a12;border:1px solid #fcd88a}
+.banner.ok{background:#e3f2ea;color:#1f6b45;border:1px solid #bfe3cf}
+.banner .btxt{font-weight:800}
+.bchips{display:flex;gap:8px;flex-wrap:wrap}
+.bchip{border:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.bchip.red{background:var(--redbg);color:var(--red)}.bchip.amber{background:var(--amberbg);color:var(--amber)}.bchip.gray{background:var(--graybg);color:var(--gray)}
+.anabar{margin-bottom:12px}
+.anatgl{width:100%;text-align:left;border:1px dashed var(--line);background:#fff;color:var(--brand);font-family:inherit;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;cursor:pointer}
+.anatgl:hover{background:#f8fafc}
+.klbl{display:flex;align-items:center;gap:6px;min-height:22px}
+.kic{width:15px;height:15px;opacity:.65;flex-shrink:0}
+.kcap{font-size:10.5px;color:var(--muted);margin-top:5px;font-weight:600;line-height:1.3}
+.bell{position:relative;background:#fff;border:none;border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:var(--brand);cursor:pointer}
+.bell:hover{background:#eef1f7}
+.bdot{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1}
+.bdot.on{display:inline-flex}
+.nfitem{display:block;width:100%;text-align:left;border:none;border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.nfitem.red{background:var(--redbg);color:var(--red)}.nfitem.amber{background:var(--amberbg);color:var(--amber)}.nfitem.gray{background:var(--graybg);color:var(--gray)}
+.rcard{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:3px solid var(--brand2)}
+.rcard.r30{border-top-color:var(--red)}.rcard.r60{border-top-color:var(--amber)}.rcard.r90{border-top-color:#3a5a8c}
+.rtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.rlbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.rn{font-size:26px;font-weight:800;line-height:1}
+.rlist{list-style:none;max-height:190px;overflow:auto;margin:0;padding:0}
+.rlist li{display:flex;justify-content:space-between;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.rlist li:last-child{border-bottom:none}.rlist .rname{font-weight:600}
+.rlist .rd{white-space:nowrap;color:var(--muted);font-weight:700}
+.rlist .rempty{color:var(--muted);justify-content:flex-start}
 .card{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card h3{font-size:13px;font-weight:800;margin-bottom:12px;color:var(--ink)}
 .card canvas{max-height:250px}
@@ -77,7 +107,7 @@ header.top .sub{font-size:12.5px;opacity:.85;margin-top:3px}
 .tablewrap h3{font-size:14px;font-weight:800}
 .thctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .count{font-size:12px;color:var(--muted)}
-.tscroll{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tscroll{max-height:322px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
 thead th{text-align:left;padding:10px;border-bottom:2px solid var(--line);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:800;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;background:#f1f5f9;z-index:3}
 thead th:hover{color:var(--ink)}thead th .ar{opacity:.4;font-size:9px}
@@ -111,6 +141,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;displ
 .mfield input,.mfield select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink)}
 .mhint{font-size:11px;color:var(--muted)}
 .mact{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.sthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sttabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.sttab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--muted)}
+.sttab.on{color:#fff;border-color:transparent}
+.stlist{max-height:58vh;overflow:auto;border-top:1px solid var(--line)}
+.stitem{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.stitem .sn{font-weight:600}.stitem .sp{font-size:11.5px;color:var(--muted);margin-top:2px}
+.stitem .sd{white-space:nowrap;font-weight:700;font-size:12px;text-align:right}
+.stitem .sd.over{color:var(--red)}.stitem .sd.soon{color:var(--amber)}
+.stempty{padding:22px;text-align:center;color:var(--muted)}
 .pwbox{text-align:center;padding:8px 0}
 .pwbox .pwicon{font-size:30px}
 .pwbox input{margin-top:12px;text-align:center;letter-spacing:2px}
@@ -128,6 +168,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;displ
     <div class="hright">
       <div class="asof"><span id="t-asoftotal"></span><br><span id="t-asofdate"></span></div>
       <span class="conn off" id="conn"></span>
+      <button class="bell" id="bellBtn" title="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bdot" id="bellDot">0</span></button>
       <button class="hbtn" id="btnLogin"><span id="t-login">Login</span></button>
       <button class="hbtn" id="openAdd"><span id="t-addbtn">Tambah Kontrak</span></button>
       <button class="hbtn" id="btnImport"><span id="t-import">Import Excel</span></button>
@@ -138,12 +179,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;displ
   </header>
 
   <section class="kpis">
-    <div class="kpi k-total" data-kpi="all"><div class="lbl" id="l-total"></div><div class="val" id="k-total">0</div></div>
-    <div class="kpi k-vendor" data-kpi="Vendor"><div class="lbl" id="l-vendor"></div><div class="val" id="k-vendor">0</div></div>
-    <div class="kpi k-cust" data-kpi="Customer"><div class="lbl" id="l-cust"></div><div class="val" id="k-cust">0</div></div>
-    <div class="kpi k-active" data-kpi="ACTIVE"><div class="lbl" id="l-active"></div><div class="val" id="k-active">0</div></div>
-    <div class="kpi k-soon" data-kpi="EXPIRING"><div class="lbl" id="l-soon"></div><div class="val" id="k-soon">0</div></div>
-    <div class="kpi k-exp" data-kpi="EXPIRED"><div class="lbl" id="l-exp"></div><div class="val" id="k-exp">0</div></div>
+    <div class="kpi k-total" data-kpi="all"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="lbl" id="l-total"></span></div><div class="val" id="k-total">0</div><div class="kcap" id="cap-total"></div></div>
+    <div class="kpi k-vendor" data-kpi="Vendor"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg><span class="lbl" id="l-vendor"></span></div><div class="val" id="k-vendor">0</div><div class="kcap" id="cap-vendor"></div></div>
+    <div class="kpi k-cust" data-kpi="Customer"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="lbl" id="l-cust"></span></div><div class="val" id="k-cust">0</div><div class="kcap" id="cap-cust"></div></div>
+    <div class="kpi k-active" data-kpi="ACTIVE"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="lbl" id="l-active"></span></div><div class="val" id="k-active">0</div><div class="kcap" id="cap-active"></div></div>
+    <div class="kpi k-soon" data-kpi="EXPIRING"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="lbl" id="l-soon"></span></div><div class="val" id="k-soon">0</div><div class="kcap" id="cap-soon"></div></div>
+    <div class="kpi k-exp" data-kpi="EXPIRED"><div class="klbl"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span class="lbl" id="l-exp"></span></div><div class="val" id="k-exp">0</div><div class="kcap" id="cap-exp"></div></div>
   </section>
 
   <section class="controls">
@@ -155,17 +196,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;displ
     <div class="fg reset"><label>&nbsp;</label><button class="btn ghost" id="f-reset"></button></div>
   </section>
 
+  <div class="anabar"><button class="anatgl" id="anaBtn"></button></div>
+  <div id="anaWrap">
   <section class="charts">
     <div class="card"><h3 id="c1t"></h3><canvas id="c-status"></canvas></div>
-    <div class="card"><h3 id="c2t"></h3><canvas id="c-biz"></canvas></div>
-    <div class="card"><h3 id="c3t"></h3><canvas id="c-exp"></canvas></div>
+    <div class="card"><h3 id="c2t"></h3><canvas id="c-exp"></canvas></div>
+    <div class="card"><h3 id="c3t"></h3><canvas id="c-actk"></canvas></div>
   </section>
-  <section class="charts2">
-    <div class="card"><h3 id="c4t"></h3><canvas id="c-pic"></canvas></div>
-    <div class="card"><h3 id="c5t"></h3><canvas id="c-cat"></canvas></div>
-    <div class="card"><h3 id="c6t"></h3><div class="attn"><ul id="attn-list"></ul></div></div>
+  <section class="renewal">
+    <div class="rcard r30"><div class="rtop"><span class="rlbl" id="r30-l"></span><span class="rn" id="r30-n">0</span></div><ul class="rlist" id="r30-list"></ul></div>
+    <div class="rcard r60"><div class="rtop"><span class="rlbl" id="r60-l"></span><span class="rn" id="r60-n">0</span></div><ul class="rlist" id="r60-list"></ul></div>
+    <div class="rcard r90"><div class="rtop"><span class="rlbl" id="r90-l"></span><span class="rn" id="r90-n">0</span></div><ul class="rlist" id="r90-list"></ul></div>
   </section>
 
+  </div>
   <section class="tablewrap">
     <div class="th"><h3 id="tbl-title"></h3>
       <div class="thctrl"><span class="count" id="tbl-count"></span>
@@ -214,6 +258,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;displ
   <div class="mact"><button class="btn ghost" id="s-cancel"></button><button class="btn" id="s-save"></button></div>
 </div></div>
 
+<div class="modal" id="notifModal"><div class="mbox" style="max-width:420px">
+  <div class="sthead"><h2 id="nf-title"></h2><button class="btn ghost" id="nf-close"></button></div>
+  <div id="nf-list"></div>
+</div></div>
+<div class="modal" id="statusModal"><div class="mbox" style="max-width:640px">
+  <div class="sthead"><h2 id="st-title"></h2><button class="btn ghost" id="st-close"></button></div>
+  <div class="sttabs" id="st-tabs"></div>
+  <div class="stlist" id="st-list"></div>
+</div></div>
+
 <script>
 /* ===== password for Legal PIC input (change here if needed) ===== */
 const ADD_PW = "shc2026";
@@ -222,7 +276,7 @@ const BASE = [{"no": 1, "party": "Customer", "name": "PT Changshin Indonesia", "
 const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d;})();
 function todayStr(lang){const d=TODAY,dd=d.getDate(),y=d.getFullYear(),m=d.getMonth();const IDf=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];const ENf=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];if(lang==='id')return 'Per '+dd+' '+IDf[m]+' '+y;if(lang==='ko')return y+'년 '+(m+1)+'월 '+dd+'일 기준';return 'As of '+dd+' '+ENf[m]+' '+y;}
 const MONTHS_ID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const STATUS_ORDER=['ACTIVE','EXPIRING','EXPIRED','OPEN','NOINFO'];
+const STATUS_ORDER=['ACTIVE','EXPIRING','EXPIRED','NOINFO'];
 const STATUS_COLOR={ACTIVE:'#2f855a',EXPIRING:'#b7791f',EXPIRED:'#c53030',OPEN:'#3a5a8c',NOINFO:'#b6c0cf'};
 
 const I18N={
@@ -240,10 +294,10 @@ const I18N={
   mtitle:'Tambah Kontrak',mdesc:'Formulir input Legal PIC. Data masuk ke tabel & analisa.',
   mparty:'Party',mpic:'PIC',mname:'Nama Perusahaan',mbiz:'Jenis Bisnis',mrelated:'Related / Kategori',
   mdur:'Durasi Kontrak',mdurhint:'Contoh: "1 January 2026 - 31 December 2026" atau "Sesuai kesepakatan"',
-  mremark:'Remark',mnext:'Next Contract Agreement (proses)',mtitleEdit:'Edit / Revisi Kontrak',refresh:'Segarkan',login:'Login',logout:'Keluar',imp:'Import Excel',impConfirm:n=>'Ganti SEMUA data dengan '+n+' baris dari Excel? Data lama (termasuk baris tambahan & kolom Next) akan ditimpa.',impDiff:(a,b,n,r)=>'Sebelum: '+a+' baris → Sesudah: '+b+' baris.  Nama baru: '+n+', Nama hilang: '+r+'.',impDone:n=>n+' baris berhasil diimpor.',impFail:'Gagal impor. Cek format file / koneksi.',impNeedV3:'Import terkirim, tetapi Google Sheet TIDAK berubah — berarti Apps Script masih versi lama. Buka Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, lalu ulangi import.',impUnauthorized:'Ditolak. Password (TOKEN) di Apps Script berbeda dengan password dashboard.',impEmpty:'Tidak ada baris data terbaca.',impNoHeader:'Baris header (No/Name/Status) tidak ditemukan di file.',impNoConn:'Import butuh koneksi Google Sheets.',cancel:'Batal',save:'Simpan',
+  mremark:'Remark',mnext:'Next Contract Agreement (proses)',mtitleEdit:'Edit / Revisi Kontrak',refresh:'Segarkan',login:'Login',logout:'Keluar',stTitle:'Daftar Kontrak per Status',close:'Tutup',r30l:'Jatuh tempo ≤ 30 hari',r60l:'31–60 hari lagi',r90l:'61–90 hari lagi',rnEmpty:'Tidak ada',cStat:'Komposisi Status',cExp:'Jadwal Berakhir (12 bln)',cActBreak:'Rincian Kontrak Aktif',actDated:'Berjangka',actOpen:'Tanpa batas waktu',ana:'Analisa & Grafik',bnAttention:'Perlu perhatian:',bnSafe:'Semua kontrak dalam kondisi aman.',bnDue30:'jatuh tempo ≤30 hari',bnExpiring:'akan berakhir (≤90h)',bnExpired:'sudah berakhir',bnNeed:'perlu dilengkapi',nfTitle:'Notifikasi',capTotal:'semua kontrak',capVendor:'pemasok',capCust:'pelanggan',capActive:'termasuk tanpa batas waktu',capSoon:'perlu diperpanjang',capExp:'sudah lewat tanggal',imp:'Import Excel',impConfirm:n=>'Ganti SEMUA data dengan '+n+' baris dari Excel? Data lama (termasuk baris tambahan & kolom Next) akan ditimpa.',impDiff:(a,b,n,r)=>'Sebelum: '+a+' baris → Sesudah: '+b+' baris.  Nama baru: '+n+', Nama hilang: '+r+'.',impDone:n=>n+' baris berhasil diimpor.',impFail:'Gagal impor. Cek format file / koneksi.',impNeedV3:'Import terkirim, tetapi Google Sheet TIDAK berubah — berarti Apps Script masih versi lama. Buka Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, lalu ulangi import.',impUnauthorized:'Ditolak. Password (TOKEN) di Apps Script berbeda dengan password dashboard.',impEmpty:'Tidak ada baris data terbaca.',impNoHeader:'Baris header (No/Name/Status) tidak ditemukan di file.',impNoConn:'Import butuh koneksi Google Sheets.',cancel:'Batal',save:'Simpan',
   pwtitle:'Akses Terbatas',pwdesc:'Masukkan password untuk menambah kontrak.',pwph:'Password',unlock:'Buka',pwwrong:'Password salah.',
   overdue:d=>'lewat '+d+'h',remain:d=>d+'h lagi',
-  status:{ACTIVE:'Aktif',EXPIRING:'Akan Berakhir',EXPIRED:'Berakhir',OPEN:'Sesuai Kesepakatan',NOINFO:'Tidak Ada Info'},
+  status:{ACTIVE:'Aktif',EXPIRING:'Akan Berakhir',EXPIRED:'Berakhir',OPEN:'Sesuai Kesepakatan',NOINFO:'Perlu Dilengkapi'},
   party:{Vendor:'Vendor',Customer:'Customer'},pw:{open:'Sesuai kesepakatan',to:'s/d',from:'mulai'},settTitle:'Koneksi Google Sheets',settDesc:'Tempel URL Web App (Apps Script) agar data tersimpan & tersinkron di Google Sheets. Kosongkan untuk mode lokal (browser ini).',settUrl:'Web App URL',settHint:'Langkah setup ada di file petunjuk yang disertakan.',connOn:'● Tersinkron (Sheets)',connOff:'○ Mode Lokal',connErr:'⚠ Sheet gagal dibaca',saveFail:'Gagal menyimpan ke Google Sheets. Cek koneksi & URL.',delFail:'Gagal menghapus di Google Sheets.',alertName:'Nama perusahaan wajib diisi.'},
  en:{title:'Contract Agreement Dashboard',sub:'PT. Seo Heung Indoraya · Vendor & Customer Data',
   asoftotal:n=>'Total '+n+' contracts',asofdate:'As of 22 Jul 2026',addbtn:'Add Contract',
@@ -259,10 +313,10 @@ const I18N={
   mtitle:'Add Contract',mdesc:'Legal PIC input form. Entries appear in the table & analytics.',
   mparty:'Party',mpic:'PIC',mname:'Company Name',mbiz:'Business Type',mrelated:'Related / Category',
   mdur:'Contract Duration',mdurhint:'e.g. "1 January 2026 - 31 December 2026" or "By agreement"',
-  mremark:'Remark',mnext:'Next Contract Agreement (in process)',mtitleEdit:'Edit / Revise Contract',refresh:'Refresh',login:'Login',logout:'Logout',imp:'Import Excel',impConfirm:n=>'Replace ALL data with '+n+' rows from Excel? Existing data (including added rows & the Next column) will be overwritten.',impDiff:(a,b,n,r)=>'Before: '+a+' rows → After: '+b+' rows.  New names: '+n+', Removed: '+r+'.',impDone:n=>n+' rows imported.',impFail:'Import failed. Check file format / connection.',impNeedV3:'Import was sent but the Google Sheet did NOT change — the Apps Script is still the old version. Go to Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, then import again.',impUnauthorized:'Rejected. The Apps Script TOKEN differs from the dashboard password.',impEmpty:'No data rows found.',impNoHeader:'Header row (No/Name/Status) not found in file.',impNoConn:'Import needs a Google Sheets connection.',cancel:'Cancel',save:'Save',
+  mremark:'Remark',mnext:'Next Contract Agreement (in process)',mtitleEdit:'Edit / Revise Contract',refresh:'Refresh',login:'Login',logout:'Logout',stTitle:'Contracts by Status',close:'Close',r30l:'Due in ≤ 30 days',r60l:'31–60 days',r90l:'61–90 days',rnEmpty:'None',cStat:'Status Breakdown',cExp:'Expiry Schedule (12 mo)',cActBreak:'Active Contracts',actDated:'Fixed-term',actOpen:'Open-ended',ana:'Analytics & Charts',bnAttention:'Needs attention:',bnSafe:'All contracts are in good standing.',bnDue30:'due ≤30 days',bnExpiring:'expiring (≤90d)',bnExpired:'expired',bnNeed:'need data',nfTitle:'Notifications',capTotal:'all contracts',capVendor:'suppliers',capCust:'clients',capActive:'incl. open-ended',capSoon:'renew soon',capExp:'past end date',imp:'Import Excel',impConfirm:n=>'Replace ALL data with '+n+' rows from Excel? Existing data (including added rows & the Next column) will be overwritten.',impDiff:(a,b,n,r)=>'Before: '+a+' rows → After: '+b+' rows.  New names: '+n+', Removed: '+r+'.',impDone:n=>n+' rows imported.',impFail:'Import failed. Check file format / connection.',impNeedV3:'Import was sent but the Google Sheet did NOT change — the Apps Script is still the old version. Go to Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy, then import again.',impUnauthorized:'Rejected. The Apps Script TOKEN differs from the dashboard password.',impEmpty:'No data rows found.',impNoHeader:'Header row (No/Name/Status) not found in file.',impNoConn:'Import needs a Google Sheets connection.',cancel:'Cancel',save:'Save',
   pwtitle:'Restricted Access',pwdesc:'Enter password to add a contract.',pwph:'Password',unlock:'Unlock',pwwrong:'Wrong password.',
   overdue:d=>d+'d overdue',remain:d=>d+'d left',
-  status:{ACTIVE:'Active',EXPIRING:'Expiring Soon',EXPIRED:'Expired',OPEN:'By Agreement',NOINFO:'No Info'},
+  status:{ACTIVE:'Active',EXPIRING:'Expiring Soon',EXPIRED:'Expired',OPEN:'By Agreement',NOINFO:'Needs Data'},
   party:{Vendor:'Vendor',Customer:'Customer'},pw:{open:'By agreement',to:'until',from:'from'},settTitle:'Google Sheets Connection',settDesc:'Paste the Apps Script Web App URL to store & sync data in Google Sheets. Leave empty for local mode (this browser).',settUrl:'Web App URL',settHint:'See setup steps in the included guide.',connOn:'● Synced (Sheets)',connOff:'○ Local mode',connErr:'⚠ Sheet unreachable',saveFail:'Failed to save to Google Sheets. Check connection & URL.',delFail:'Failed to delete in Google Sheets.',alertName:'Company name is required.'},
  ko:{title:'계약 협정 대시보드',sub:'PT. Seo Heung Indoraya · 공급업체 & 고객사 데이터',
   asoftotal:n=>'총 '+n+'건 계약',asofdate:'2026년 7월 22일 기준',addbtn:'계약 추가',
@@ -278,10 +332,10 @@ const I18N={
   mtitle:'계약 추가',mdesc:'법무 담당자(Legal PIC) 입력 양식입니다. 표와 분석에 반영됩니다.',
   mparty:'구분',mpic:'담당자',mname:'회사명',mbiz:'업종',mrelated:'카테고리',
   mdur:'계약 기간',mdurhint:'예: "1 January 2026 - 31 December 2026" 또는 "By agreement"',
-  mremark:'비고',mnext:'다음 계약 (진행중)',mtitleEdit:'계약 수정 / 갱신',refresh:'새로고침',login:'로그인',logout:'로그아웃',imp:'엑셀 가져오기',impConfirm:n=>'엑셀의 '+n+'행으로 전체 데이터를 교체할까요? 기존 데이터(추가 행 및 Next 열 포함)가 덮어써집니다.',impDiff:(a,b,n,r)=>'이전: '+a+'행 → 이후: '+b+'행.  신규: '+n+', 삭제: '+r+'.',impDone:n=>n+'행을 가져왔습니다.',impFail:'가져오기 실패. 파일 형식/연결을 확인하세요.',impNeedV3:'가져오기는 전송됐지만 Google Sheet가 변경되지 않았습니다 — Apps Script가 이전 버전입니다. Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy 후 다시 시도하세요.',impUnauthorized:'거부됨. Apps Script TOKEN이 대시보드 비밀번호와 다릅니다.',impEmpty:'데이터 행이 없습니다.',impNoHeader:'헤더 행(No/Name/Status)을 찾을 수 없습니다.',impNoConn:'가져오기에는 Google Sheets 연결이 필요합니다.',cancel:'취소',save:'저장',
+  mremark:'비고',mnext:'다음 계약 (진행중)',mtitleEdit:'계약 수정 / 갱신',refresh:'새로고침',login:'로그인',logout:'로그아웃',stTitle:'상태별 계약 목록',close:'닫기',r30l:'30일 이내 만료',r60l:'31–60일',r90l:'61–90일',rnEmpty:'없음',cStat:'상태 구성',cExp:'만료 일정 (12개월)',cActBreak:'진행중 계약 구성',actDated:'기간제',actOpen:'무기한',ana:'분석 & 차트',bnAttention:'주의 필요:',bnSafe:'모든 계약이 정상입니다.',bnDue30:'30일 이내 만료',bnExpiring:'만료 임박(≤90일)',bnExpired:'만료됨',bnNeed:'정보 미입력',nfTitle:'알림',capTotal:'전체 계약',capVendor:'공급업체',capCust:'고객사',capActive:'무기한 포함',capSoon:'갱신 필요',capExp:'기한 경과',imp:'엑셀 가져오기',impConfirm:n=>'엑셀의 '+n+'행으로 전체 데이터를 교체할까요? 기존 데이터(추가 행 및 Next 열 포함)가 덮어써집니다.',impDiff:(a,b,n,r)=>'이전: '+a+'행 → 이후: '+b+'행.  신규: '+n+', 삭제: '+r+'.',impDone:n=>n+'행을 가져왔습니다.',impFail:'가져오기 실패. 파일 형식/연결을 확인하세요.',impNeedV3:'가져오기는 전송됐지만 Google Sheet가 변경되지 않았습니다 — Apps Script가 이전 버전입니다. Apps Script → Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy 후 다시 시도하세요.',impUnauthorized:'거부됨. Apps Script TOKEN이 대시보드 비밀번호와 다릅니다.',impEmpty:'데이터 행이 없습니다.',impNoHeader:'헤더 행(No/Name/Status)을 찾을 수 없습니다.',impNoConn:'가져오기에는 Google Sheets 연결이 필요합니다.',cancel:'취소',save:'저장',
   pwtitle:'접근 제한',pwdesc:'계약을 추가하려면 비밀번호를 입력하세요.',pwph:'비밀번호',unlock:'잠금 해제',pwwrong:'비밀번호가 틀렸습니다.',
   overdue:d=>d+'일 초과',remain:d=>'D-'+d,
-  status:{ACTIVE:'진행중',EXPIRING:'만료 임박',EXPIRED:'만료됨',OPEN:'협의에 따름',NOINFO:'정보 없음'},
+  status:{ACTIVE:'진행중',EXPIRING:'만료 임박',EXPIRED:'만료됨',OPEN:'협의에 따름',NOINFO:'정보 미입력'},
   party:{Vendor:'공급업체',Customer:'고객사'},pw:{open:'협의에 따름',to:'~',from:'시작'},settTitle:'Google Sheets 연결',settDesc:'Apps Script 웹 앱 URL을 붙여넣으면 Google Sheets에 저장·동기화됩니다. 비워두면 로컬 모드(이 브라우저)입니다.',settUrl:'Web App URL',settHint:'설정 방법은 포함된 안내 파일을 참고하세요.',connOn:'● 동기화됨 (Sheets)',connOff:'○ 로컬 모드',connErr:'⚠ 시트 연결 실패',saveFail:'Google Sheets 저장 실패. 연결/URL을 확인하세요.',delFail:'Google Sheets 삭제 실패.',alertName:'회사명을 입력하세요.'}
 };
 let LANG='id';const T=()=>I18N[LANG];
@@ -300,13 +354,13 @@ function parseOne(s,end){s=s.trim().replace(/[()]/g,'').trim();let m;
  return null;}
 function parseDuration(raw){if(!raw)return{start:null,end:null,kind:'unknown'};
  const s=String(raw).trim(),low=s.toLowerCase();
- if(low.includes('agreement of the parties')||low.includes('according to the agreement')||low.includes('sesuai kesepakatan')||low.includes('by agreement')||low.includes('협의'))return{start:null,end:null,kind:'openended'};
+ if(low.includes('agreement of the parties')||low.includes('according to the agreement')||low.includes('sesuai kesepakatan')||low.includes('by agreement')||low.includes('협의')||low.includes('each party can terminate')||low.includes('until obligations')||low.includes('obligations of the parties')||low.includes('terminate the agreement'))return{start:null,end:null,kind:'openended'};
  const cand=s.match(/\(([^)]*\d{4}[^)]*)\)/);const sp=cand?cand[1]:s;
  const parts=sp.split(/\s*[-–—]\s*|\s+to\s+/);
  if(parts.length>=2){const st=parseOne(parts[0],false),en=parseOne(parts[parts.length-1],true);if(st||en)return{start:iso(st),end:iso(en),kind:'dated'};}
  const one=parseOne(s,false);if(one)return{start:iso(one),end:null,kind:'signonly'};
  return{start:null,end:null,kind:'other'};}
-function statusCode(p){if(p.kind==='openended')return'OPEN';
+function statusCode(p){if(p.kind==='openended')return'ACTIVE';
  if(p.end){const e=new Date(p.end+'T00:00:00');const d=Math.round((e-TODAY)/86400000);return d<0?'EXPIRED':(d<=90?'EXPIRING':'ACTIVE');}
  if((p.kind==='dated'||p.kind==='signonly')&&p.start)return'ACTIVE';return'NOINFO';}
 
@@ -353,6 +407,19 @@ function apply(){const q=state.search.toLowerCase();
 
 let charts={};
 function buildCharts(){
+ charts.status=new Chart(document.getElementById('c-status'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},options:{onClick:function(e,el){if(el.length){openStatusModal(STATUS_ORDER[el[0].index]);}},plugins:{legend:{position:'right',labels:{font:{size:11,family:'Pretendard'},boxWidth:12}}},cutout:'58%'}});
+ charts.exp=new Chart(document.getElementById('c-exp'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderRadius:4}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.parsed.y+' '+T().expUnit;}}}},scales:{y:{ticks:{precision:0}}}}});
+ charts.actk=new Chart(document.getElementById('c-actk'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:['#2f855a','#3a5a8c'],borderWidth:2,borderColor:'#fff'}]},options:{plugins:{legend:{position:'right',labels:{font:{size:11,family:'Pretendard'},boxWidth:12}}},cutout:'58%'}});
+}
+function renderRenewal(){
+ const b={r30:[],r60:[],r90:[]};
+ DATA.forEach(r=>{if(!r.end)return;const d=Math.round((new Date(r.end+'T00:00:00')-TODAY)/86400000);if(d<0)return;if(d<=30)b.r30.push([r,d]);else if(d<=60)b.r60.push([r,d]);else if(d<=90)b.r90.push([r,d]);});
+ ['r30','r60','r90'].forEach(k=>{const arr=b[k].sort((x,y)=>x[1]-y[1]);
+  const nEl=document.getElementById(k+'-n');if(nEl)nEl.textContent=arr.length;
+  const ul=document.getElementById(k+'-list');if(!ul)return;
+  ul.innerHTML=arr.length?arr.map(function(p){var r=p[0],d=p[1];return '<li><span class="rname">'+r.name+'</span><span class="rd">'+fmt(r.end)+' \u00b7 '+T().remain(d)+'</span></li>';}).join(''):'<li class="rempty">'+T().rnEmpty+'</li>';});
+}
+function buildChartsOLD(){
  charts.status=new Chart(document.getElementById('c-status'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:STATUS_ORDER.map(s=>STATUS_COLOR[s]),borderWidth:2,borderColor:'#fff'}]},options:{plugins:{legend:{position:'right',labels:{font:{size:11,family:'Pretendard'},boxWidth:12}}},cutout:'58%'}});
  charts.biz=new Chart(document.getElementById('c-biz'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#3a5a8c',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
  charts.exp=new Chart(document.getElementById('c-exp'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderRadius:4}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+' '+T().expUnit}}},scales:{y:{ticks:{precision:0}}}}});
@@ -365,6 +432,14 @@ function expBuckets(rows){const labels=[],keys=[];
  const soon=keys.map(k=>{const[y,m]=k.split('-').map(Number);return (new Date(y,m-1,15)-TODAY)/86400000<=90;});return{labels,counts,soon};}
 function topN(rows,key,n){const c={};rows.forEach(r=>{const v=r[key]||'(-)';c[v]=(c[v]||0)+1;});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n);}
 function updateCharts(rows){
+ charts.status.data.labels=STATUS_ORDER.map(function(s){return T().status[s];});
+ charts.status.data.datasets[0].data=STATUS_ORDER.map(function(s){return rows.filter(function(r){return r.sc===s;}).length;});
+ charts.status.data.datasets[0].backgroundColor=STATUS_ORDER.map(function(s){return STATUS_COLOR[s];});charts.status.update();
+ var e=expBuckets(rows);charts.exp.data.labels=e.labels;charts.exp.data.datasets[0].data=e.counts;charts.exp.data.datasets[0].backgroundColor=e.soon.map(function(s){return s?'#b7791f':'#90a7c4';});charts.exp.update();
+ var bj=rows.filter(function(r){return r.sc==='ACTIVE'&&r.end;}).length;var tb=rows.filter(function(r){return r.sc==='ACTIVE'&&!r.end;}).length;
+ charts.actk.data.labels=[T().actDated+' ('+bj+')',T().actOpen+' ('+tb+')'];charts.actk.data.datasets[0].data=[bj,tb];charts.actk.update();
+ renderRenewal();}
+function updateChartsOLD(rows){
  charts.status.data.labels=STATUS_ORDER.map(s=>T().status[s]);charts.status.data.datasets[0].data=STATUS_ORDER.map(s=>rows.filter(r=>r.sc===s).length);charts.status.update();
  const b=topN(rows,'business',10);charts.biz.data.labels=b.map(x=>x[0]);charts.biz.data.datasets[0].data=b.map(x=>x[1]);charts.biz.update();
  const e=expBuckets(rows);charts.exp.data.labels=e.labels;charts.exp.data.datasets[0].data=e.counts;charts.exp.data.datasets[0].backgroundColor=e.soon.map(s=>s?'#b7791f':'#90a7c4');charts.exp.update();
@@ -411,12 +486,12 @@ function applyTexts(){const x=T();document.documentElement.lang=LANG;
  document.getElementById('t-asoftotal').textContent=x.asoftotal(DATA.length);document.getElementById('t-asofdate').textContent=todayStr(LANG);
  document.getElementById('t-addbtn').textContent=x.addbtn;
  document.getElementById('l-total').textContent=x.total;document.getElementById('l-vendor').textContent=x.vendor;document.getElementById('l-cust').textContent=x.cust;
- document.getElementById('l-active').textContent=x.active;document.getElementById('l-soon').textContent=x.soon;document.getElementById('l-exp').textContent=x.exp;
+ document.getElementById('l-active').textContent=x.active;document.getElementById('l-soon').textContent=x.soon;document.getElementById('l-exp').textContent=x.exp;document.getElementById('cap-total').textContent=x.capTotal;document.getElementById('cap-vendor').textContent=x.capVendor;document.getElementById('cap-cust').textContent=x.capCust;document.getElementById('cap-active').textContent=x.capActive;document.getElementById('cap-soon').textContent=x.capSoon;document.getElementById('cap-exp').textContent=x.capExp;document.getElementById('nf-title').textContent=x.nfTitle;document.getElementById('nf-close').textContent=x.close;
  document.getElementById('l-search').textContent=x.search;document.getElementById('f-search').placeholder=x.search;
  document.getElementById('l-fparty').textContent=x.fparty;document.getElementById('l-fstatus').textContent=x.fstatus;document.getElementById('l-fbiz').textContent=x.fbiz;document.getElementById('l-fpic').textContent=x.fpic;
  document.getElementById('f-reset').textContent=x.reset;
- document.getElementById('c1t').textContent=x.c1;document.getElementById('c2t').textContent=x.c2;document.getElementById('c3t').textContent=x.c3;
- document.getElementById('c4t').textContent=x.c4;document.getElementById('c5t').textContent=x.c5;document.getElementById('c6t').textContent=x.c6;
+ document.getElementById('c1t').textContent=x.cStat;document.getElementById('c2t').textContent=x.cExp;document.getElementById('c3t').textContent=x.cActBreak;
+ document.getElementById('r30-l').textContent=x.r30l;document.getElementById('r60-l').textContent=x.r60l;document.getElementById('r90-l').textContent=x.r90l;
  document.getElementById('tbl-title').textContent=x.tbl;document.getElementById('t-export').textContent=x.export;
  document.getElementById('empty').textContent=x.empty;document.getElementById('foot').textContent=x.foot;
  const keys=['no','party','name','business','related','pic','end','next','status','remark',''];
@@ -428,9 +503,24 @@ function applyTexts(){const x=T();document.documentElement.lang=LANG;
  document.getElementById('m-durhint').textContent=x.mdurhint;document.getElementById('m-remark').textContent=x.mremark;document.getElementById('m-next').textContent=x.mnext;document.getElementById('t-refresh').textContent=x.refresh;document.getElementById('t-import').textContent=x.imp;
  document.getElementById('a-cancel').textContent=x.cancel;document.getElementById('a-save').textContent=x.save;
  document.getElementById('pw-title').textContent=x.pwtitle;document.getElementById('pw-desc').textContent=x.pwdesc;
- document.getElementById('pw-input').placeholder=x.pwph;document.getElementById('pw-cancel').textContent=x.cancel;document.getElementById('pw-ok').textContent=x.unlock;document.getElementById('s-title').textContent=x.settTitle;document.getElementById('s-desc').textContent=x.settDesc;document.getElementById('s-url-l').textContent=x.settUrl;document.getElementById('s-hint').textContent=x.settHint;document.getElementById('s-cancel').textContent=x.cancel;document.getElementById('s-save').textContent=x.save;updateConnBadge();document.getElementById('langSelect').value=LANG;updateAuthUI();}
-function refresh(){const rows=apply();renderKPIs();updateCharts(rows);renderTable(rows);document.getElementById('t-asoftotal').textContent=T().asoftotal(DATA.length);}
-function fullRender(){applyTexts();fillSelects();renderKPIs();updateCharts(apply());renderTable(apply());syncKpi();}
+ document.getElementById('pw-input').placeholder=x.pwph;document.getElementById('pw-cancel').textContent=x.cancel;document.getElementById('pw-ok').textContent=x.unlock;document.getElementById('s-title').textContent=x.settTitle;document.getElementById('s-desc').textContent=x.settDesc;document.getElementById('s-url-l').textContent=x.settUrl;document.getElementById('s-hint').textContent=x.settHint;document.getElementById('s-cancel').textContent=x.cancel;document.getElementById('s-save').textContent=x.save;updateConnBadge();document.getElementById('langSelect').value=LANG;updateAuthUI();document.getElementById('st-title').textContent=x.stTitle;document.getElementById('st-close').textContent=x.close;if(document.getElementById('statusModal').classList.contains('open')){renderStatusTabs();renderStatusList();}}
+function refresh(){const rows=apply();renderKPIs();renderBanner();updateCharts(rows);renderTable(rows);document.getElementById('t-asoftotal').textContent=T().asoftotal(DATA.length);}
+function fullRender(){applyTexts();fillSelects();renderKPIs();renderBanner();updateCharts(apply());renderTable(apply());syncKpi();applyAna();}
+function renderBanner(){const x=T();
+ var due30=0;DATA.forEach(function(r){if(r.end){var d=Math.round((new Date(r.end+'T00:00:00')-TODAY)/86400000);if(d>=0&&d<=30)due30++;}});
+ var expiring=DATA.filter(function(r){return r.sc==='EXPIRING';}).length;
+ var expired=DATA.filter(function(r){return r.sc==='EXPIRED';}).length;
+ var need=DATA.filter(function(r){return r.sc==='NOINFO';}).length;
+ var urgent=due30+expired;var dot=document.getElementById('bellDot');if(dot){dot.textContent=urgent;dot.classList.toggle('on',urgent>0);}
+ var items=[];
+ if(due30)items.push(['EXPIRING',due30+' '+x.bnDue30,'red']);
+ if(expiring)items.push(['EXPIRING',expiring+' '+x.bnExpiring,'amber']);
+ if(expired)items.push(['EXPIRED',expired+' '+x.bnExpired,'red']);
+ if(need)items.push(['NOINFO',need+' '+x.bnNeed,'gray']);
+ var el=document.getElementById('nf-list');if(!el)return;
+ el.innerHTML=items.length?items.map(function(it){return '<button class="nfitem '+it[2]+'" data-b="'+it[0]+'">'+it[1]+'</button>';}).join(''):'<div class="stempty">'+x.bnSafe+'</div>';
+ el.querySelectorAll('[data-b]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('notifModal').classList.remove('open');openStatusModal(b.dataset.b);});});}
+function applyAna(){const w=document.getElementById('anaWrap');if(!w)return;w.style.display=anaOpen?'':'none';var b=document.getElementById('anaBtn');if(b)b.textContent=(anaOpen?'\u25be ':'\u25b8 ')+T().ana;if(anaOpen){setTimeout(function(){try{charts.status.resize();charts.exp.resize();charts.actk.resize();updateCharts(apply());}catch(e){}},30);}}
 
 document.getElementById('f-search').addEventListener('input',e=>{state.search=e.target.value;refresh();});
 document.getElementById('f-party').addEventListener('change',e=>{state.party=e.target.value;refresh();syncKpi();});
@@ -439,9 +529,26 @@ document.getElementById('f-biz').addEventListener('change',e=>{state.biz=e.targe
 document.getElementById('f-pic').addEventListener('change',e=>{state.pic=e.target.value;refresh();});
 document.getElementById('f-reset').addEventListener('click',()=>{state={party:'',status:'',biz:'',pic:'',search:'',sortKey:'no',sortDir:1};document.getElementById('f-search').value='';fillSelects();refresh();syncKpi();});
 document.querySelectorAll('.kpi').forEach(k=>k.addEventListener('click',()=>{const v=k.dataset.kpi;
- if(v==='all'){state.party='';state.status='';}else if(v==='Vendor'||v==='Customer'){state.party=state.party===v?'':v;}else{state.status=state.status===v?'':v;}
- fillSelects();refresh();syncKpi();}));
+ if(v==='all'){state.party='';state.status='';fillSelects();refresh();syncKpi();}
+ else if(v==='Vendor'||v==='Customer'){state.party=state.party===v?'':v;fillSelects();refresh();syncKpi();}
+ else{openStatusModal(v);}}));
 function syncKpi(){document.querySelectorAll('.kpi').forEach(k=>{const v=k.dataset.kpi;k.classList.toggle('active',(v==='Vendor'||v==='Customer')?state.party===v:(v==='all'?false:state.status===v));});}
+let stActive='ACTIVE';
+function stColor(c){return c==='NOINFO'?'#64748b':STATUS_COLOR[c];}
+function openStatusModal(code){stActive=code||stActive;renderStatusTabs();renderStatusList();document.getElementById('statusModal').classList.add('open');}
+function renderStatusTabs(){const el=document.getElementById('st-tabs');if(!el)return;
+ el.innerHTML=STATUS_ORDER.map(c=>{const n=DATA.filter(r=>r.sc===c).length;const on=c===stActive;
+  return '<button class="sttab'+(on?' on':'')+'" data-st="'+c+'"'+(on?' style="background:'+stColor(c)+'"':'')+'>'+T().status[c]+' ('+n+')</button>';}).join('');
+ el.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{stActive=b.dataset.st;renderStatusTabs();renderStatusList();}));}
+function renderStatusList(){const el=document.getElementById('st-list');if(!el)return;
+ const list=DATA.filter(r=>r.sc===stActive).slice().sort((a,b)=>{const ae=a.end||'',be=b.end||'';if(ae&&be)return ae<be?-1:1;if(ae)return -1;if(be)return 1;return (a.name||'').localeCompare(b.name||'');});
+ if(!list.length){el.innerHTML='<div class="stempty">—</div>';return;}
+ el.innerHTML=list.map(r=>{let right='<small>&ndash;</small>',cls='';
+  if(r.end){const d=Math.round((new Date(r.end+'T00:00:00')-TODAY)/86400000);cls=d<0?'over':(d<=90?'soon':'');const txt=d<0?T().overdue(-d):(d<=90?T().remain(d):'');right=fmt(r.end)+(txt?' · '+txt:'');}
+  else if(r.kind==='openended')right='<small>'+T().pw.open+'</small>';
+  return '<div class="stitem"><div><div class="sn">'+r.name+'</div><div class="sp">'+(T().party[r.party]||r.party)+(r.pic?' · '+r.pic:'')+'</div></div><div class="sd '+cls+'">'+right+'</div></div>';}).join('');}
+document.getElementById('st-close').addEventListener('click',()=>document.getElementById('statusModal').classList.remove('open'));
+document.getElementById('statusModal').addEventListener('click',e=>{if(e.target.id==='statusModal')document.getElementById('statusModal').classList.remove('open');});
 document.getElementById('langSelect').addEventListener('change',e=>{LANG=e.target.value;fullRender();});
 
 /* modal + password gate */
@@ -505,6 +612,9 @@ document.getElementById('s-cancel').addEventListener('click',()=>setModal.classL
 setModal.addEventListener('click',e=>{if(e.target===setModal)setModal.classList.remove('open');});
 document.getElementById('s-save').addEventListener('click',async()=>{SHEETS_API_URL=document.getElementById('s-url').value.trim();try{localStorage.setItem('shc_api_url',SHEETS_API_URL);}catch(e){}setModal.classList.remove('open');await reload();});
 document.getElementById('btnRefresh').addEventListener('click',()=>reload());
+document.getElementById('bellBtn').addEventListener('click',function(){document.getElementById('notifModal').classList.add('open');});
+document.getElementById('nf-close').addEventListener('click',function(){document.getElementById('notifModal').classList.remove('open');});
+document.getElementById('notifModal').addEventListener('click',function(e){if(e.target.id==='notifModal')document.getElementById('notifModal').classList.remove('open');});
 setInterval(()=>{if(SHEETS_API_URL&&!document.querySelector('.modal.open'))reload();},60000);
 /* ===== Import Excel (Legal PIC) ===== */
 function denumJS(v){if(!v)return '';v=String(v);if(/\d+\.\s/.test(v)){return v.split(/\s*\d+\.\s*/).map(s=>s.trim()).filter(Boolean).join(', ');}return v.trim();}
@@ -554,6 +664,8 @@ async function handleImport(ev){
   else{alert(T().impDone(rows.length));}
  }catch(e){alert(T().impFail);}
 }
+let anaOpen=(localStorage.getItem('shc_ana')||'1')!=='0';
+document.getElementById('anaBtn').addEventListener('click',function(){anaOpen=!anaOpen;try{localStorage.setItem('shc_ana',anaOpen?'1':'0');}catch(e){}applyAna();});
 buildCharts();fullRender();(async()=>{await loadData();fullRender();})();
 </script>
 </body>
