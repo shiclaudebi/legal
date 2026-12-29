@@ -282,6 +282,12 @@ table.mx{width:100%;border-collapse:collapse;font-size:13px}
 .seg2 span{font-size:11.5px;color:var(--muted);font-weight:700;padding:0 8px 0 10px}
 .seg2 button{border:none;border-left:1px solid var(--line);background:#fff;height:100%;padding:0 11px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
 .seg2 button.on{background:var(--brandbg);color:var(--brand)}
+.ebtn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:8px;height:30px;padding:0 12px;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.ebtn:hover{background:var(--brandbg)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.ef{display:block;margin-bottom:10px}.ef span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.ef input,.ef select,.ef textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:#fff}
+.ef input:focus,.ef select:focus,.ef textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(83,49,229,.12)}
 </style>
 </head>
 <body>
@@ -311,6 +317,9 @@ table.mx{width:100%;border-collapse:collapse;font-size:13px}
 
 <div class="modal" id="mDet"><div class="mbox"><h2 id="d-title"></h2><div id="d-badge"></div><div class="kv" id="d-kv"></div>
   <div class="mact"><a class="btn" id="d-file" target="_blank" rel="noopener"></a><button class="btn g" id="d-close"></button></div></div></div>
+<div class="modal" id="mEdit"><div class="mbox" style="max-width:620px"><h2 id="e-title"></h2><div class="muted" id="e-subt" style="font-size:13px"></div>
+  <div id="e-body" style="margin-top:14px"></div><div class="muted" id="e-note" style="font-size:11.5px;margin-top:10px"></div><div class="err" id="e-err"></div>
+  <div class="mact"><button class="btn g" id="e-cancel"></button><button class="btn" id="e-save"></button></div></div></div>
 <div class="modal" id="mPw"><div class="mbox" style="max-width:380px"><h2 id="pw-t"></h2><div class="muted" id="pw-d" style="font-size:13px"></div>
   <input class="pw" type="password" id="pw-i" autocomplete="off"><div class="err" id="pw-e"></div>
   <div class="mact"><button class="btn g" id="pw-c"></button><button class="btn" id="pw-o"></button></div></div></div>
@@ -395,10 +404,10 @@ function toIso(v){if(!v)return '';if(v instanceof Date&&!isNaN(v))return v.getFu
  const s=String(v);const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:'';}
 function recFromSheet(r){
  const m=unpack(r.related);
- if(m){return finish({id:String(r.id),cat:m.c,legalCat:m.lc||'',party:r.party||'',name:r.name||'',sub:r.business||'',pic:r.pic||'',
+ if(m){return finish({_m:m,_name:r.name||'',id:String(r.id),cat:m.c,legalCat:m.lc||'',party:r.party||'',name:r.name||'',sub:r.business||'',pic:r.pic||'',
    per:r.duration||'',remark:r.remark||'',mgr:r.next||'',end:m.e||'',fid:m.f||'',hc:m.h||'',docs:m.n||1,dl:m.d||[],grp:m.g||'',no:m.no||'',old:!!m.o,stop:!!m.s});}
  /* format lama (sebelum Des 2026) */
- return finish({legacy:true,id:String(r.id),cat:r.party==='Customer'?'Sales':'Expense',party:r.party||'',name:r.name||'',sub:r.business||'',pic:r.pic||'',
+ return finish({legacy:true,_m:null,_name:r.name||'',id:String(r.id),cat:r.party==='Customer'?'Sales':'Expense',party:r.party||'',name:r.name||'',sub:r.business||'',pic:r.pic||'',
    per:r.duration||'',remark:r.remark||'',mgr:r.next||'',end:'',fid:'',hc:'',docs:1,no:''});}
 function fmtParty(n){return String(n||'').replace(/\s+/g,' ').trim().replace(/^(PT|CV|UD|PD)\s*\.\s*/i,(m,p)=>p.toUpperCase()+' ').replace(/^(PT|CV)\s+/i,(m,p)=>p.toUpperCase()+' ').replace(/\./g,'').replace(/\s*,\s*(LTD|TBK|INC)\b/ig,' $1').replace(/\s+/g,' ').trim().toUpperCase();}
 function finish(r){if(r.cat&&r.cat!=='Legal'){r.name=fmtParty(r.name);if(r.grp)r.grp=fmtParty(r.grp);}r.st=statusOf(r);r.left=daysTo(r.end);return r;}
@@ -419,13 +428,13 @@ async function loadData(){
 const P18={
 id:{portal:'Legal Portal',home:'Beranda',hello:'Beranda',search:'Cari kontrak atau dokumen…',folders:'Folder',items:'item',
  menu:'Menu',legalSub:'Kategori Legal',action:'Perlu Tindakan',seeAll:'Lihat semua',all:'Semua',notif:'Notifikasi',notifSub:'kedaluwarsa & ≤ 90 hari',nothing:'Tidak ada notifikasi.',
- results:n=>'Hasil pencarian · '+n,refresh:'Segarkan',subAll:'Semua kategori',lastUpd:'Data per',loading:'Memuat data…',pvT:'Pratinjau dokumen',pvD:'Klik baris di tabel untuk menampilkan dokumen di panel ini — bisa di-zoom dan diunduh.',qsT:'Ringkasan Cepat',mxT:'Status per Folder',gC:'Isi',sortBy:'Urut',sortDue:'Jatuh tempo',kE:'Berakhir',kL:'Sisa hari',kD:'Dokumen',nearest:'Berakhir Terdekat',files:'File Dokumen',gN:(c,d)=>c+' kontrak · '+d+' dokumen',gPage:(a,b,n)=>a+'–'+b+' dari '+n+' pihak',doc1:'Dokumen',folder:'Folder',allFolders:'Semua folder',dated:'bertanggal',qsStatus:'Status Dokumen',qsNext:'Jatuh Tempo Berikutnya',qsRecent:'Terakhir Dilihat',fit:'Pas',newTab:'Buka di Drive',download:'Unduh',noFile:'File dokumen belum tersedia di Drive.'},
+ results:n=>'Hasil pencarian · '+n,refresh:'Segarkan',subAll:'Semua kategori',lastUpd:'Data per',loading:'Memuat data…',pvT:'Pratinjau dokumen',pvD:'Klik baris di tabel untuk menampilkan dokumen di panel ini — bisa di-zoom dan diunduh.',qsT:'Ringkasan Cepat',mxT:'Status per Folder',gC:'Isi',ed:{btn:'✎ Edit',title:'Edit data',save:'Simpan',subL:'Sub-kategori',fail:'Gagal menyimpan. Coba lagi.',note:'Perubahan langsung tersimpan di portal. Catat juga di Excel, karena Import Excel berikutnya akan menimpa data portal.'},sortBy:'Urut',sortDue:'Jatuh tempo',kE:'Berakhir',kL:'Sisa hari',kD:'Dokumen',nearest:'Berakhir Terdekat',files:'File Dokumen',gN:(c,d)=>c+' kontrak · '+d+' dokumen',gPage:(a,b,n)=>a+'–'+b+' dari '+n+' pihak',doc1:'Dokumen',folder:'Folder',allFolders:'Semua folder',dated:'bertanggal',qsStatus:'Status Dokumen',qsNext:'Jatuh Tempo Berikutnya',qsRecent:'Terakhir Dilihat',fit:'Pas',newTab:'Buka di Drive',download:'Unduh',noFile:'File dokumen belum tersedia di Drive.'},
 en:{portal:'Legal Portal',home:'Home',hello:'Home',search:'Search contracts or documents…',folders:'Folders',items:'items',
  menu:'Menu',legalSub:'Legal Categories',action:'Action Required',seeAll:'View all',all:'All',notif:'Notifications',notifSub:'expired & ≤ 90 days',nothing:'No notifications.',
- results:n=>'Search results · '+n,refresh:'Refresh',subAll:'All categories',lastUpd:'Data as of',loading:'Loading data…',pvT:'Document preview',pvD:'Click a row in the table to show the document in this panel — zoom and download available.',qsT:'Quick Overview',mxT:'Status by Folder',gC:'Contents',sortBy:'Sort',sortDue:'Due date',kE:'Ends',kL:'Days left',kD:'Files',nearest:'Nearest End Date',files:'Documents',gN:(c,d)=>c+' contract'+(c>1?'s':'')+' · '+d+' document'+(d>1?'s':''),gPage:(a,b,n)=>a+'–'+b+' of '+n+' parties',doc1:'Document',folder:'Folder',allFolders:'All folders',dated:'dated',qsStatus:'Document Status',qsNext:'Upcoming Due Dates',qsRecent:'Recently Viewed',fit:'Fit',newTab:'Open in Drive',download:'Download',noFile:'No file available in Drive yet.'},
+ results:n=>'Search results · '+n,refresh:'Refresh',subAll:'All categories',lastUpd:'Data as of',loading:'Loading data…',pvT:'Document preview',pvD:'Click a row in the table to show the document in this panel — zoom and download available.',qsT:'Quick Overview',mxT:'Status by Folder',gC:'Contents',ed:{btn:'✎ Edit',title:'Edit data',save:'Save',subL:'Sub-category',fail:'Failed to save. Please try again.',note:'Changes are saved to the portal immediately. Also update the Excel, since the next Excel import will overwrite portal data.'},sortBy:'Sort',sortDue:'Due date',kE:'Ends',kL:'Days left',kD:'Files',nearest:'Nearest End Date',files:'Documents',gN:(c,d)=>c+' contract'+(c>1?'s':'')+' · '+d+' document'+(d>1?'s':''),gPage:(a,b,n)=>a+'–'+b+' of '+n+' parties',doc1:'Document',folder:'Folder',allFolders:'All folders',dated:'dated',qsStatus:'Document Status',qsNext:'Upcoming Due Dates',qsRecent:'Recently Viewed',fit:'Fit',newTab:'Open in Drive',download:'Download',noFile:'No file available in Drive yet.'},
 ko:{portal:'법무 포털',home:'홈',hello:'홈',search:'계약 또는 문서 검색…',folders:'폴더',items:'건',
  menu:'메뉴',legalSub:'법무 카테고리',action:'조치 필요',seeAll:'전체 보기',all:'전체',notif:'알림',notifSub:'만료 및 90일 이내',nothing:'알림이 없습니다.',
- results:n=>'검색 결과 · '+n,refresh:'새로고침',subAll:'전체 카테고리',lastUpd:'데이터 기준',loading:'데이터 불러오는 중…',pvT:'문서 미리보기',pvD:'표의 행을 클릭하면 이 패널에 문서가 표시됩니다.',fit:'맞춤',newTab:'Drive에서 열기',download:'다운로드',noFile:'Drive에 파일이 아직 없습니다.',qsT:'빠른 요약',qsStatus:'문서 상태',qsNext:'다가오는 만료일',qsRecent:'최근 본 문서',dated:'기한 있음',mxT:'폴더별 상태',gC:'내용',sortBy:'정렬',sortDue:'만료일순',kE:'만료일',kL:'남은 일수',kD:'문서',nearest:'가장 빠른 만료일',files:'문서 파일',gN:(c,d)=>'계약 '+c+'건 · 문서 '+d+'건',gPage:(a,b,n)=>n+'개 거래처 중 '+a+'–'+b,doc1:'문서',folder:'폴더',allFolders:'전체 폴더'}};
+ results:n=>'검색 결과 · '+n,refresh:'새로고침',subAll:'전체 카테고리',lastUpd:'데이터 기준',loading:'데이터 불러오는 중…',pvT:'문서 미리보기',pvD:'표의 행을 클릭하면 이 패널에 문서가 표시됩니다.',fit:'맞춤',newTab:'Drive에서 열기',download:'다운로드',noFile:'Drive에 파일이 아직 없습니다.',qsT:'빠른 요약',qsStatus:'문서 상태',qsNext:'다가오는 만료일',qsRecent:'최근 본 문서',dated:'기한 있음',mxT:'폴더별 상태',gC:'내용',ed:{btn:'✎ 편집',title:'데이터 편집',save:'저장',subL:'하위 카테고리',fail:'저장 실패. 다시 시도하세요.',note:'변경 사항은 포털에 즉시 저장됩니다. 다음 엑셀 가져오기 시 덮어쓰므로 엑셀에도 반영하세요.'},sortBy:'정렬',sortDue:'만료일순',kE:'만료일',kL:'남은 일수',kD:'문서',nearest:'가장 빠른 만료일',files:'문서 파일',gN:(c,d)=>'계약 '+c+'건 · 문서 '+d+'건',gPage:(a,b,n)=>n+'개 거래처 중 '+a+'–'+b,doc1:'문서',folder:'폴더',allFolders:'전체 폴더'}};
 const X=()=>Object.assign({},I18N[LANG],P18[LANG]);
 const SC={EXP:'#c8102e',D30:'#c55a11',D90:'#d9a300',ACT:'#3fa774',NOD:'#b8bec9'};
 const GLYPH={
@@ -557,7 +566,7 @@ function companyHtml(){const x=X(),o=curGroup();if(!o)return '<div class="empty"
 /* level 3: one contract */
 function contractHtml(){const x=X(),d=x.d,r=DATA.find(z=>z.id===V.rec);const _g=curGroup(),gname=_g?_g.name:'';if(!r)return '<div class="empty">'+esc(x.none)+'</div>';
  let files=(r.dl||[]).filter(f=>f[1]);if(!files.length&&r.fid)files=[[r.sub||r.name,r.fid]];
- let h='<div class="ch"><div class="cn big">'+FOLD_SVG(V.cat)+'<div><h2>'+esc(recLabel(r,gname))+'</h2><p>'+esc(gname||r.grp||r.name)+' · '+esc(r.sub||'')+'</p></div></div><span class="badge b-'+r.st+'" style="font-size:12.5px;padding:5px 12px">'+esc(x.st[r.st])+'</span></div>';
+ let h='<div class="ch"><div class="cn big">'+FOLD_SVG(V.cat)+'<div><h2>'+esc(recLabel(r,gname))+'</h2><p>'+esc(gname||r.grp||r.name)+' · '+esc(r.sub||'')+'</p></div></div><div style="display:flex;gap:10px;align-items:center"><span class="badge b-'+r.st+'" style="font-size:12.5px;padding:5px 12px">'+esc(x.st[r.st])+'</span>'+(unlocked?'<button class="ebtn" data-edit="'+esc(r.id)+'">'+esc(x.ed.btn)+'</button>':'')+'</div></div>';
  const info=[[d.end,r.end?fmtD(r.end):'–'],[d.left,r.left==null?'–':x.days(r.left)],[d.pic,r.pic||'–'],[d.hc,r.hc||'–'],[d.per,r.per||'–'],[d.remark,r.remark||'–']].concat(r.mgr?[[d.mgr,r.mgr]]:[]);
  h+='<div class="box infob">'+info.map(([k,v],i)=>'<div class="'+(i>=4?'w':'')+'"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>';
  h+='<div class="sec" style="margin-top:20px"><h3>'+esc(x.files)+' · '+files.length+'</h3></div><div class="box fl">';
@@ -608,6 +617,7 @@ function renderMain(){const x=X(),m=document.getElementById('main');if(!PV.id&&t
  m.querySelectorAll('tr.cg').forEach(tr=>tr.onclick=()=>{V.grp=tr.dataset.g;const o=curGroup();V.rec=o&&o.rs.length===1?o.rs[0].id:'';renderMain();window.scrollTo({top:0});});
 m.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{SORT=b.dataset.sort;V.page=1;renderMain();});
  m.querySelectorAll('.kcard').forEach(k=>k.onclick=()=>{V.rec=k.dataset.rec;renderMain();window.scrollTo({top:0});});
+ m.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
  m.querySelectorAll('.fi2').forEach(f=>f.onclick=()=>{openDet(f.dataset.id,f.dataset.f,f.dataset.t);m.querySelectorAll('.fi2').forEach(z=>z.classList.toggle('on',z===f));});
  document.querySelectorAll('#pcrumb [data-lv]').forEach(a=>a.onclick=()=>{if(a.dataset.lv==='cat'){V.grp='';V.rec='';}else V.rec='';renderMain();});
  const fo=document.getElementById('fold');if(fo)fo.onchange=e=>{V.old=e.target.checked;V.page=1;renderMain();};
@@ -637,7 +647,7 @@ function pvEmpty(){const x=X(),L=live();
 function renderPv(){const x=X(),pv=document.getElementById('pv'),r=DATA.find(z=>z.id===PV.id);
  if(!r){pv.innerHTML=pvEmpty();pv.querySelectorAll('li[data-id]').forEach(li=>li.onclick=()=>openDet(li.dataset.id));return;}
  const d=x.d,fid=PV.f||r.fid;
- let h='<div class="pvh"><div class="tt"><h3>'+esc(r.name)+'</h3>'+(PV.t?'<div class="pdt">'+esc(PV.t)+'</div>':'')+'<div class="mt"><span class="badge b-'+r.st+'">'+esc(x.st[r.st])+'</span><span class="badge b-NOD">'+esc(x.tab[r.cat])+'</span></div></div><button class="pvx" id="pvClose" title="'+esc(x.close)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+ let h='<div class="pvh"><div class="tt"><h3>'+esc(r.name)+'</h3>'+(PV.t?'<div class="pdt">'+esc(PV.t)+'</div>':'')+'<div class="mt"><span class="badge b-'+r.st+'">'+esc(x.st[r.st])+'</span><span class="badge b-NOD">'+esc(x.tab[r.cat])+'</span></div></div>'+(unlocked?'<button class="ebtn" id="pvEdit">'+esc(x.ed.btn)+'</button>':'')+'<button class="pvx" id="pvClose" title="'+esc(x.close)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
  const info=(r.cat==='Legal'?[[d.cat,r.legalCat],[d.end,r.end?fmtD(r.end):'–'],[d.left,r.left==null?'–':x.days(r.left)],[d.per,r.per,1],[d.hc,r.hc||'–'],[d.mgr,r.mgr,1]]
   :[[d.sub,r.sub],[d.end,r.end?fmtD(r.end):'–'],[d.left,r.left==null?'–':x.days(r.left)],[d.pic,r.pic],[d.hc,r.hc||'–'],[d.docs,r.docs],[d.per,r.per,1],[d.remark,r.remark,1],[d.mgr,r.mgr,1]]).filter(v=>!v[2]||v[1]);
  h+='<div class="pvi">'+info.map(([k,v,w])=>'<div'+(w?' class="w"':'')+'><span>'+esc(k)+'</span><b>'+(esc(v)||'–')+'</b></div>').join('')+'</div>';
@@ -648,6 +658,7 @@ function renderPv(){const x=X(),pv=document.getElementById('pv'),r=DATA.find(z=>
  else h+='<div class="pvb">'+'<div class="pve"><div>'+esc(x.noFile)+'</div></div></div>';
  pv.innerHTML=h;
  document.getElementById('pvClose').onclick=closePv;
+ const pe=document.getElementById('pvEdit');if(pe)pe.onclick=()=>openEdit(r.id);
  if(fid){applyZoom();
   document.getElementById('zIn').onclick=()=>{PV.z=Math.min(3,+(PV.z+.25).toFixed(2));applyZoom();};
   document.getElementById('zOut').onclick=()=>{PV.z=Math.max(.5,+(PV.z-.25).toFixed(2));applyZoom();};
@@ -666,12 +677,30 @@ document.getElementById('d-close').onclick=()=>document.getElementById('mDet').c
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));if(PV.id&&window.innerWidth<1100)closePv();}});
 
+/* ---------- edit (login) ---------- */
+function openEdit(id){const r=DATA.find(z=>z.id===id);if(!r||!unlocked)return;const x=X(),e=x.ed,L=r.cat==='Legal';
+ const f=(k,lab,val,type)=>'<label class="ef"><span>'+esc(lab)+'</span>'+(type==='ta'?'<textarea id="e-'+k+'" rows="2">'+esc(val)+'</textarea>':type==='hc'?'<select id="e-'+k+'"><option value=""'+(!val?' selected':'')+'>–</option><option'+(val==='Ya'?' selected':'')+'>Ya</option><option'+(val==='Tidak'?' selected':'')+'>Tidak</option></select>':'<input id="e-'+k+'" type="'+(type||'text')+'" value="'+esc(val)+'">')+'</label>';
+ document.getElementById('e-body').innerHTML='<div class="eg">'+f('name',L?x.col.doc:x.col.name,r._name||r.name)+f('sub',L?e.subL:x.col.sub,r.sub)+(L?'':f('pic',x.col.pic,r.pic))+f('end',x.col.end,r.end,'date')+f('hc',x.col.hc,r.hc,'hc')+f('per',x.d.per,r.per)+'</div>'+f('remark',x.d.remark,r.remark,'ta')+f('mgr',x.col.mgr,r.mgr,'ta');
+ setText('e-title',e.title);setText('e-subt',r.name);setText('e-cancel',x.cancel);setText('e-save',e.save);setText('e-note',e.note);setText('e-err','');
+ const m=document.getElementById('mEdit');m.dataset.id=id;m.classList.add('open');}
+async function saveEdit(){const m=document.getElementById('mEdit'),r=DATA.find(z=>z.id===m.dataset.id);if(!r)return;const x=X();
+ const v=k=>{const el=document.getElementById('e-'+k);return el?el.value.trim():'';};
+ const meta=Object.assign({},r._m||{},{e:v('end'),h:v('hc')});if(!meta.c)meta.c=r.cat;
+ const payload={action:'update',token:PW_USED,id:r.id,party:r.party,name:v('name')||r._name||r.name,business:v('sub'),related:PACK+JSON.stringify(meta),pic:r.cat==='Legal'?'':v('pic'),duration:v('per'),remark:v('remark'),next:v('mgr')};
+ const b=document.getElementById('e-save');b.disabled=true;b.textContent='…';
+ try{const res=await fetch(SHEETS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});let j=null;try{j=await res.json()}catch(e){}
+  if(j&&j.ok===false){setText('e-err',j.error==='unauthorized'?x.impUnauth:x.ed.fail);b.disabled=false;b.textContent=x.ed.save;return;}
+  await loadData();m.classList.remove('open');renderAll();}
+ catch(e){setText('e-err',x.ed.fail);}
+ b.disabled=false;b.textContent=x.ed.save;}
+document.getElementById('e-cancel').onclick=()=>document.getElementById('mEdit').classList.remove('open');
+document.getElementById('e-save').onclick=saveEdit;
 /* ---------- login ---------- */
 const mPw=document.getElementById('mPw');
-document.getElementById('btnLogin').onclick=()=>{if(unlocked){unlocked=false;PW_USED='';renderStatic();return;}
+document.getElementById('btnLogin').onclick=()=>{if(unlocked){unlocked=false;PW_USED='';renderAll();return;}
  document.getElementById('pw-i').value='';setText('pw-e','');mPw.classList.add('open');setTimeout(()=>document.getElementById('pw-i').focus(),50);};
 document.getElementById('pw-c').onclick=()=>mPw.classList.remove('open');
-function tryLogin(){if(document.getElementById('pw-i').value===ADD_PW){unlocked=true;PW_USED=ADD_PW;mPw.classList.remove('open');renderStatic();}else setText('pw-e',T().pwWrong);}
+function tryLogin(){if(document.getElementById('pw-i').value===ADD_PW){unlocked=true;PW_USED=ADD_PW;mPw.classList.remove('open');renderAll();}else setText('pw-e',T().pwWrong);}
 document.getElementById('pw-o').onclick=tryLogin;
 document.getElementById('pw-i').onkeydown=e=>{if(e.key==='Enter')tryLogin();};
 
